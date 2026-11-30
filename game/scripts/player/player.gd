@@ -114,6 +114,8 @@ func _on_swing_3_state_entered() -> void:
 
 func _on_dead_state_entered() -> void:
 	velocity.x = 0
+'''
+
 
 # state_entered de Hurt (qualquer estado -> Hurt pelo evento hurt). As durações entram aqui (estado
 # pai); o empurrão é aplicado e vai diminuindo até zero ao longo do Stagger

@@ -4,6 +4,7 @@ extends CharacterBody2D
 # hurtbox (Area2D, camada 2) + take_damage(amount, knockback) no dono.
 
 @export_category('Dummy Data')
+
 @export var MAX_HEALTH : int = 100
 @export var WALK_SPEED : float = 250.0
 ## Quanto o empurrão horizontal perde por segundo
@@ -43,7 +44,7 @@ func set_invulnerable(value: bool) -> void:
 	sprite_2d.modulate.a = INVULNERABLE_ALPHA if value else 1.0
 
 func take_damage(amount: int, knockback: Vector2) -> void:
-	if invulnerable or health <= 0:
+	if invulnerable:
 		return
 
 	health = maxi(health - amount, 0)

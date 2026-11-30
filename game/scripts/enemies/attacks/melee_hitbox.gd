@@ -7,6 +7,10 @@ extends Area2D
 # Dano segue o contrato: take_damage(amount, knockback) no dono do hurtbox, se existir.
 # area_entered -> _on_area_entered é ligado na aba Sinais da cena que usa a hitbox.
 
+@export_category('Hitbox')
+## Postura tirada do boss por golpe (só vale quando o alvo é o boss). TODO: valor provisório, conferir no Notion
+@export var STAGGER : float = 10.0
+
 # Nodes
 @onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
 
@@ -45,6 +49,11 @@ func set_facing(direction: float) -> void:
 	facing = signf(direction)
 	collision_shape_2d.position.x = absf(collision_shape_2d.position.x) * facing
 
+# Animações do AnimationPlayer (RESET, high_*, stinger_*) gravam a posição da forma sempre para a
+# direita e desfazem o set_facing. Reaplica o lado a cada frame de física, antes da checagem de colisão
+func _physics_process(_delta: float) -> void:
+	collision_shape_2d.position.x = absf(collision_shape_2d.position.x) * facing
+
 func _on_area_entered(area: Area2D) -> void:
 	if not active:
 		return
@@ -58,4 +67,10 @@ func _on_area_entered(area: Area2D) -> void:
 	var direction := signf(area.global_position.x - global_position.x)
 	if direction == 0:
 		direction = facing
-	target.take_damage(damage, Vector2(absf(knockback.x) * direction, knockback.y))
+	if target.is_in_group('boss'): #diferenciar do boss pra chamar os parametros corretos
+		# terceiro parametro: troque para string do elemento (freeze, fire, eletric)
+		# quarto parametro: troque para buildup do elemetno caso tenha
+		target.take_damage(damage, STAGGER, 'normal', 0)
+	else:
+		target.take_damage(damage, Vector2(absf(knockback.x) * direction, knockback.y))
+	

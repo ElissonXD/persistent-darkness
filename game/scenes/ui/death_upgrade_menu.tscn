@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://duxqdinv8ki6l"]
+
+[ext_resource type="Script" uid="uid://be6h3hvbfbu60" path="res://game/scripts/ui/death_upgrade_menu.gd" id="1_by0ox"]
+[ext_resource type="Resource" uid="uid://b36llc78qja8j" path="res://game/scripts/autoloads/player_stats.tres" id="2_stats"]
+[ext_resource type="Resource" uid="uid://oxl8x0swwhg0" path="res://game/resources/card_pool.tres" id="3_by0ox"]
+
+[node name="DeathUpgradeMenu" type="CanvasLayer" unique_id=172480228]
+process_mode = 3
+layer = 2
+script = ExtResource("1_by0ox")
+player_stats = ExtResource("2_stats")
+card_pool = ExtResource("3_by0ox")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2144301042]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.15686275, 0.09019608, 0.019607844, 0.34901962)
+
+[node name="Control" type="Control" parent="." unique_id=1580612916]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
