@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bc1qnrrb3loms"
-path="res://.godot/imported/corrida.png-0962152b5d333f4f9ce871e0a9297c8a.ctex"
+uid="uid://hsoayf83abky"
+path="res://.godot/imported/run.png-41fe581b40f1902d53f94194ab462570.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/player/corrida.png"
-dest_files=["res://.godot/imported/corrida.png-0962152b5d333f4f9ce871e0a9297c8a.ctex"]
+source_file="res://assets/sprites/player/run.png"
+dest_files=["res://.godot/imported/run.png-41fe581b40f1902d53f94194ab462570.ctex"]
 
 [params]
 
