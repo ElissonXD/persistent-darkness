@@ -128,10 +128,23 @@ delay_in_seconds = "roll_iframe_duration"
 [node name="Recovery" type="Node" parent="StateChart/Root/Grounded/Roll"]
 script = ExtResource("5_atm01")
 
-[node name="Go Idle" type="Node" parent="StateChart/Root/Grounded/Roll/Recovery"]
+[node name="Go Emerge" type="Node" parent="StateChart/Root/Grounded/Roll/Recovery"]
+script = ExtResource("6_trn01")
+to = NodePath("../../Emerge")
+delay_in_seconds = "roll_recovery_duration"
+
+[node name="Emerge" type="Node" parent="StateChart/Root/Grounded/Roll"]
+script = ExtResource("5_atm01")
+
+[node name="Go Idle" type="Node" parent="StateChart/Root/Grounded/Roll/Emerge"]
 script = ExtResource("6_trn01")
 to = NodePath("../../../Idle")
-delay_in_seconds = "roll_recovery_duration"
+event = &"roll_clear"
+
+[node name="Go Idle Timeout" type="Node" parent="StateChart/Root/Grounded/Roll/Emerge"]
+script = ExtResource("6_trn01")
+to = NodePath("../../../Idle")
+delay_in_seconds = "roll_extension_max"
 
 [node name="Heal" type="Node" parent="StateChart/Root/Grounded"]
 script = ExtResource("4_cmp01")
@@ -325,3 +338,5 @@ script = ExtResource("5_atm01")
 [connection signal="state_physics_processing" from="StateChart/Root/Hurt/Stagger" to="." method="_on_hurt_state_physics_processing"]
 [connection signal="state_entered" from="StateChart/Root/Hurt/Invulnerable" to="." method="_on_invulnerable_state_entered"]
 [connection signal="state_exited" from="StateChart/Root/Hurt/Invulnerable" to="." method="_on_invulnerable_state_exited"]
+[connection signal="body_entered" from="MeleeHitbox" to="MeleeHitbox" method="_on_body_entered"]
+[connection signal="state_physics_processing" from="StateChart/Root/Grounded/Roll/Emerge" to="." method="_on_roll_emerge_state_physics_processing"]

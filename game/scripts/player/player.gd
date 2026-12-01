@@ -51,6 +51,7 @@ const ENEMY_LAYER : int = 3
 @onready var hurtbox: Area2D = $Hurtbox
 
 @onready var hurt: CompoundState = $StateChart/Root/Hurt
+@onready var body_shape: CollisionShape2D = $CollisionShape2D
 
 
 var facing : float = 1.0
@@ -80,9 +81,26 @@ func _on_roll_state_entered() -> void:
 	var iframes := minf(stat(&"ROLL_IFRAME_DURATION"), duration)
 	state_chart.set_expression_property(&"roll_iframe_duration", iframes)
 	state_chart.set_expression_property(&"roll_recovery_duration", duration - iframes)
+	state_chart.set_expression_property(&"roll_extension_max", stat(&"ROLL_MAX_EXTENSION"))
 
 func _on_roll_state_exited() -> void:
 	set_collision_mask_value(ENEMY_LAYER, true)
+
+# state_physics_processing do Emerge (fim da rolagem): se a rolagem atravessa inimigos, o player continua
+# deslizando até sair de dentro deles. O limite de tempo é a transição com delay (ROLL_MAX_EXTENSION).
+func _on_roll_emerge_state_physics_processing(_delta: float) -> void:
+	if not STATS.has_ability(&"ROLL_PASSES_THROUGH_ENEMIES") or not overlaps_enemy():
+		state_chart.send_event(&"roll_clear")
+
+# Verdadeiro se o corpo do player está dentro de algum inimigo (camada 3). O próprio player é excluído
+# da consulta, porque na cena de teste o corpo dele fica nessa camada.
+func overlaps_enemy() -> bool:
+	var query := PhysicsShapeQueryParameters2D.new()
+	query.shape = body_shape.shape
+	query.transform = body_shape.global_transform
+	query.collision_mask = 1 << (ENEMY_LAYER - 1)
+	query.exclude = [get_rid()]
+	return not get_world_2d().direct_space_state.intersect_shape(query, 1).is_empty()
 
 func _on_invulnerable_state_entered() -> void:
 	invulnerable = true

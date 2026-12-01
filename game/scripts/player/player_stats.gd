@@ -47,7 +47,7 @@ const MIN_STAT : Dictionary = {
 const ON_HIT_EFFECTS : Array[StringName] = [&"BURN_BUILDUP", &"PARALYSIS_BUILDUP", &"FROSTBITE_BUILDUP"]
 
 @export_category('Vida')
-@export var MAX_HEALTH : float = 100.0
+@export var MAX_HEALTH : float = 10000.0
 
 @export_category('Estamina')
 @export var MAX_STAMINA : float = 100.0
@@ -67,6 +67,8 @@ const ON_HIT_EFFECTS : Array[StringName] = [&"BURN_BUILDUP", &"PARALYSIS_BUILDUP
 @export var ROLL_DURATION : float = 0.4
 @export var ROLL_IFRAME_DURATION : float = 0.25
 @export var ROLL_STAMINA_COST : float = 25.0
+## Tempo máximo extra da rolagem enquanto o player ainda está dentro de um inimigo (evita ficar preso)
+@export var ROLL_MAX_EXTENSION : float = 1.0
 ## Se verdadeiro, durante a rolagem o player atravessa inimigos (upgrade de carta). Falso = a rolagem colide com eles
 @export var ROLL_PASSES_THROUGH_ENEMIES : bool = true
 
