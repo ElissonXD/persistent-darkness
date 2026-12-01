@@ -37,7 +37,13 @@ signal stat_changed(stat: StringName)
 signal ability_changed(ability: StringName)
 signal died
 
-const MIN_STAT : Dictionary = {&"MAX_HEALTH": 1.0, &"MAX_STAMINA": 1.0}
+const MIN_STAT : Dictionary = {
+	&"MAX_HEALTH": 20.0,
+	&"MAX_STAMINA": 20.0,
+	&"STAMINA_REGEN": 5.0,
+	&"HEAL_AMOUNT": 10.0,
+	&"MOVE_SPEED": 100.0,
+}
 const ON_HIT_EFFECTS : Array[StringName] = [&"BURN_BUILDUP", &"PARALYSIS_BUILDUP", &"FROSTBITE_BUILDUP"]
 
 @export_category('Vida')
@@ -54,7 +60,7 @@ const ON_HIT_EFFECTS : Array[StringName] = [&"BURN_BUILDUP", &"PARALYSIS_BUILDUP
 
 @export_category('Movimento')
 @export var MOVE_SPEED : float = 300.0
-@export var JUMP_SPEED : float = 500.0
+@export var JUMP_SPEED : float = 600.0
 
 @export_category('Rolagem')
 @export var ROLL_SPEED : float = 600.0
@@ -96,6 +102,8 @@ const ON_HIT_EFFECTS : Array[StringName] = [&"BURN_BUILDUP", &"PARALYSIS_BUILDUP
 @export var PARALYSIS_BUILDUP : float = 0.0
 @export var FROSTBITE_BUILDUP : float = 0.0
 
+@export var death_count: int = 0
+
 var health : float = 0.0
 var stamina : float = 0.0
 var regen_timer : float = 0.0
@@ -112,7 +120,20 @@ func reset() -> void:
 	health_changed.emit(health, get_stat(&"MAX_HEALTH"))
 	stamina_changed.emit(stamina, get_stat(&"MAX_STAMINA"))
 
+func add_death() -> void:
+	death_count += 1
 
+func reset_progress() -> void:
+	death_count = 0
+	
+	MAX_HEALTH = 100.0  
+	MAX_STAMINA = 100.0  
+	STRENGTH = 10.0  
+	MOVE_SPEED = 300.0   
+	STAMINA_REGEN = 10.0
+	
+	reset()
+	
 func add_modifier(stat: StringName, flat: float = 0.0, mult: float = 0.0, source: Variant = null) -> void:
 	modifiers.append({"stat": stat, "flat": flat, "mult": mult, "source": source})
 	update_stat(stat)
@@ -147,12 +168,16 @@ func clear_modifiers() -> void:
 
 func get_stat(stat: StringName) -> float:
 	var flat := 0.0
-	var mult := 0.0
+	var bonus := 0.0      # MULT positivos: somam entre si
+	var penalty := 1.0    # MULT negativos: cada um multiplica o que sobrou
 	for m in modifiers:
 		if m.stat == stat:
 			flat += m.flat
-			mult += m.mult
-	return maxf((get(stat) + flat) * (1.0 + mult), MIN_STAT.get(stat, 0.0))
+			if m.mult >= 0.0:
+				bonus += m.mult
+			else:
+				penalty *= maxf(1.0 + m.mult, 0.0)
+	return maxf((get(stat) + flat) * (1.0 + bonus) * penalty, MIN_STAT.get(stat, 0.0))
 
 func update_stat(stat: StringName) -> void:
 	stat_changed.emit(stat)
