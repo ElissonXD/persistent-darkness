@@ -52,6 +52,7 @@ const ENEMY_LAYER : int = 3
 
 @onready var hurt: CompoundState = $StateChart/Root/Hurt
 @onready var body_shape: CollisionShape2D = $CollisionShape2D
+@onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 
 
 var facing : float = 1.0
@@ -204,11 +205,49 @@ func use_heal_item() -> void:
 func stat(stat_name: StringName) -> float:
 	return STATS.get_stat(stat_name)
 
+# ---------------ANIMAÇÕES----------------
+
+# state_entered dos estados com animação. O nome da animação vem pelo bind da conexão (aba Sinais).
+# A animação é encaixada na duração do estado, para não ser cortada nem sobrar tempo.
+func _on_animation_state_entered(animation: StringName) -> void:
+	sprite.stop()
+	sprite.play(animation)
+	var duration := animation_duration(animation)
+	sprite.speed_scale = animation_length(animation) / duration if duration > 0.0 else 1.0
+
+# Duração do estado que toca a animação. Fora da lista (idle, run, airbone, death) = velocidade normal.
+func animation_duration(animation: StringName) -> float:
+	var durations := {
+		&"swing1-windup": SWING_1_WINDUP,
+		&"swing1-hit": SWING_1_HIT,
+		&"swing1-recovery": SWING_1_RECOVERY,
+		&"swing2_windup": SWING_2_WINDUP,
+		&"swing2-hit": SWING_2_HIT,
+		&"swing2-recovery": SWING_2_RECOVERY,
+		&"swing3-windup": SWING_3_WINDUP,
+		&"swing3-hit": SWING_3_HIT,
+		&"swing3-recovery": SWING_3_RECOVERY,
+		&"roll": stat(&"ROLL_DURATION"),
+		&"hurt": stat(&"HURT_DURATION"),
+		&"drinking": stat(&"HEAL_DELAY") + stat(&"HEAL_RECOVERY_DURATION"),
+	}
+	return durations.get(animation, 0.0)
+
+# Duração da animação na velocidade normal (soma dos frames / fps)
+func animation_length(animation: StringName) -> float:
+	var frames := sprite.sprite_frames
+	var total := 0.0
+	for i in frames.get_frame_count(animation):
+		total += frames.get_frame_duration(animation, i)
+	return total / frames.get_animation_speed(animation)
+
+# Direção horizontal do input (-1, 0, 1). Atualiza o lado para onde o player olha (e o sprite).
 func move_direction() -> float:
 	var direction := Input.get_axis("move_left", "move_right")
 	if direction != 0:
 		facing = signf(direction)
 		melee_hitbox.set_facing(facing)
+		sprite.flip_h = facing < 0.0
 	return direction
 
 func read_actions() -> bool:
