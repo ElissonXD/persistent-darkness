@@ -1,4 +1,4 @@
-xtends "res://game/scripts/enemies/attacks/attack_phase.gd"
+extends "res://game/scripts/enemies/attacks/attack_phase.gd"
 
 
 # Called when the node enters the scene tree for the first time.
