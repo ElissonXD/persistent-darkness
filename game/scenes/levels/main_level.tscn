@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://8mvh8343eyu3" path="res://game/scenes/enemies/boss.tscn" id="2_rhup1"]
 [ext_resource type="Script" uid="uid://dddt7ecqhvuec" path="res://game/scripts/player/player_stats.gd" id="4_obyst"]
-[ext_resource type="PackedScene" uid="uid://brsy0sjtv88xm" path="res://game/scenes/player/player.tscn" id="4_y6h0r"]
+[ext_resource type="PackedScene" uid="uid://hqtd1c7k1d2l" path="res://game/scenes/player/player.tscn" id="4_y6h0r"]
 [ext_resource type="Script" uid="uid://dtqhxa6pjjkeo" path="res://game/scripts/player/camera_2d.gd" id="5_56eqj"]
 [ext_resource type="PackedScene" uid="uid://dtsjd12o23aht" path="res://game/scenes/ui/hud.tscn" id="5_fv2ru"]
 [ext_resource type="PackedScene" uid="uid://dxqgme1q33dhc" path="res://game/scenes/levels/main_arena.tscn" id="7_arena"]

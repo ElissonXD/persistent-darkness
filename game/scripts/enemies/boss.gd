@@ -577,6 +577,8 @@ func take_damage(amount: int, stagger: float, element: String, buildup: float) -
 	health = maxf(health - amount, 0.0)
 	if health <= HEALTH * PHASE_2_HEALTH_RATIO:
 		enter_phase_2()
+	if health <=0:
+		state_chart.send_event(&"go_death")	
 	take_stagger(stagger)
 
 # Desconta o stagger da postura. Ao zerar, quebra a postura (Machine -> Stunned).

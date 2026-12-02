@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://brsy0sjtv88xm"]
+[gd_scene format=3 uid="uid://hqtd1c7k1d2l"]
 
 [ext_resource type="Script" uid="uid://bmggfsrsx55ix" path="res://game/scripts/player/player.gd" id="1_plr01"]
 [ext_resource type="Script" uid="uid://dddt7ecqhvuec" path="res://game/scripts/player/player_stats.gd" id="2_plr02"]
@@ -8,9 +8,7 @@
 [ext_resource type="Script" uid="uid://cf1nsco3w0mf6" path="res://addons/godot_state_charts/transition.gd" id="6_trn01"]
 [ext_resource type="Script" uid="uid://b411mffelg75g" path="res://game/scripts/enemies/attacks/attack_phase.gd" id="7_atk01"]
 [ext_resource type="Script" uid="uid://uwdastwglrbb" path="res://game/scripts/player/player_hitbox.gd" id="8_mhb01"]
-
-[sub_resource type="Resource" id="Resource_plr02"]
-script = ExtResource("2_plr02")
+[ext_resource type="SpriteFrames" uid="uid://dsyu2e8b5tf7n" path="res://game/resources/player_frames.tres" id="99_pframes"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body1"]
 size = Vector2(48, 80)
@@ -21,317 +19,357 @@ size = Vector2(44, 76)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mhit1"]
 size = Vector2(70, 60)
 
-[node name="Player" type="CharacterBody2D" unique_id=2101353281 groups=["player"]]
+[sub_resource type="Resource" id="Resource_plr02"]
+resource_local_to_scene = true
+script = ExtResource("2_plr02")
+
+[node name="Player" type="CharacterBody2D" unique_id=1210619374 groups=["player"]]
 collision_layer = 2
 collision_mask = 5
 floor_snap_length = 4.0
 script = ExtResource("1_plr01")
 STATS = SubResource("Resource_plr02")
 
-[node name="Body" type="Polygon2D" parent="." unique_id=2132861797]
-color = Color(0.6, 0.8, 1, 1)
-polygon = PackedVector2Array(-24, -40, 24, -40, 24, 40, -24, 40)
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=667662536]
+position = Vector2(1.4999992, -0.13503432)
+scale = Vector2(0.18311687, 0.21526417)
+sprite_frames = ExtResource("99_pframes")
+animation = &"swing2-recovery"
+autoplay = "idle"
+offset = Vector2(0, -73.7)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1010612280]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1885850443]
 shape = SubResource("RectangleShape2D_body1")
 
-[node name="Hurtbox" type="Area2D" parent="." unique_id=577634964]
+[node name="Hurtbox" type="Area2D" parent="." unique_id=410003193]
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1436337266]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1315797916]
 shape = SubResource("RectangleShape2D_hurt1")
 
-[node name="MeleeHitbox" type="Area2D" parent="." unique_id=1941524893]
+[node name="MeleeHitbox" type="Area2D" parent="." unique_id=70086424]
 collision_layer = 0
 collision_mask = 4
 monitoring = false
 script = ExtResource("8_mhb01")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="MeleeHitbox" unique_id=1816687091]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MeleeHitbox" unique_id=1856054332]
 position = Vector2(60, 0)
 shape = SubResource("RectangleShape2D_mhit1")
 debug_color = Color(0.9, 0.1, 0.1, 0.42)
 
-[node name="StateChart" type="Node" parent="." unique_id=1474062586]
+[node name="StateChart" type="Node" parent="." unique_id=1774974105]
 script = ExtResource("3_sch01")
 metadata/_custom_type_script = "uid://couw105c3bde4"
 
-[node name="Root" type="Node" parent="StateChart" unique_id=1410711148]
+[node name="Root" type="Node" parent="StateChart" unique_id=59341633]
 script = ExtResource("4_cmp01")
 initial_state = NodePath("Grounded")
 
-[node name="Go Dead" type="Node" parent="StateChart/Root" unique_id=379848581]
+[node name="Go Dead" type="Node" parent="StateChart/Root" unique_id=722757282]
 script = ExtResource("6_trn01")
 to = NodePath("../Dead")
 event = &"died"
 delay_in_seconds = "0.0"
 
-[node name="Go Hurt" type="Node" parent="StateChart/Root" unique_id=1560377183]
+[node name="Go Hurt" type="Node" parent="StateChart/Root" unique_id=351742229]
 script = ExtResource("6_trn01")
 to = NodePath("../Hurt")
 event = &"hurt"
 delay_in_seconds = "0.0"
 
-[node name="Grounded" type="Node" parent="StateChart/Root" unique_id=343317088]
+[node name="Grounded" type="Node" parent="StateChart/Root" unique_id=1999952645]
 script = ExtResource("4_cmp01")
 initial_state = NodePath("Idle")
 
-[node name="Go Airborne" type="Node" parent="StateChart/Root/Grounded" unique_id=1801453035]
+[node name="Go Airborne" type="Node" parent="StateChart/Root/Grounded" unique_id=1168547197]
 script = ExtResource("6_trn01")
 to = NodePath("../../Airborne")
 event = &"airborne"
 delay_in_seconds = "0.0"
 
-[node name="Go Roll" type="Node" parent="StateChart/Root/Grounded" unique_id=559628420]
+[node name="Go Roll" type="Node" parent="StateChart/Root/Grounded" unique_id=1538536704]
 script = ExtResource("6_trn01")
 to = NodePath("../Roll")
 event = &"roll"
 delay_in_seconds = "0.0"
 
-[node name="Go Attack" type="Node" parent="StateChart/Root/Grounded" unique_id=395108027]
+[node name="Go Attack" type="Node" parent="StateChart/Root/Grounded" unique_id=598486700]
 script = ExtResource("6_trn01")
 to = NodePath("../Attack")
 event = &"attack"
 delay_in_seconds = "0.0"
 
-[node name="Go Heal" type="Node" parent="StateChart/Root/Grounded" unique_id=368109274]
+[node name="Go Heal" type="Node" parent="StateChart/Root/Grounded" unique_id=128035599]
 script = ExtResource("6_trn01")
 to = NodePath("../Heal")
 event = &"heal"
 delay_in_seconds = "0.0"
 
-[node name="Idle" type="Node" parent="StateChart/Root/Grounded" unique_id=916849095]
+[node name="Idle" type="Node" parent="StateChart/Root/Grounded" unique_id=1175926543]
 script = ExtResource("5_atm01")
 
-[node name="Go Run" type="Node" parent="StateChart/Root/Grounded/Idle" unique_id=854427981]
+[node name="Go Run" type="Node" parent="StateChart/Root/Grounded/Idle" unique_id=498040080]
 script = ExtResource("6_trn01")
 to = NodePath("../../Run")
 event = &"move"
 delay_in_seconds = "0.0"
 
-[node name="Run" type="Node" parent="StateChart/Root/Grounded" unique_id=1380045719]
+[node name="Run" type="Node" parent="StateChart/Root/Grounded" unique_id=904953664]
 script = ExtResource("5_atm01")
 
-[node name="Go Idle" type="Node" parent="StateChart/Root/Grounded/Run" unique_id=819436607]
+[node name="Go Idle" type="Node" parent="StateChart/Root/Grounded/Run" unique_id=94351006]
 script = ExtResource("6_trn01")
 to = NodePath("../../Idle")
 event = &"stop"
 delay_in_seconds = "0.0"
 
-[node name="Roll" type="Node" parent="StateChart/Root/Grounded" unique_id=2070949457]
+[node name="Roll" type="Node" parent="StateChart/Root/Grounded" unique_id=711078101]
 script = ExtResource("4_cmp01")
 initial_state = NodePath("Invulnerable")
 
-[node name="Invulnerable" type="Node" parent="StateChart/Root/Grounded/Roll" unique_id=418644146]
+[node name="Invulnerable" type="Node" parent="StateChart/Root/Grounded/Roll" unique_id=450129696]
 script = ExtResource("5_atm01")
 
-[node name="Go Recovery" type="Node" parent="StateChart/Root/Grounded/Roll/Invulnerable" unique_id=2020747672]
+[node name="Go Recovery" type="Node" parent="StateChart/Root/Grounded/Roll/Invulnerable" unique_id=1445344961]
 script = ExtResource("6_trn01")
 to = NodePath("../../Recovery")
 delay_in_seconds = "roll_iframe_duration"
 
-[node name="Recovery" type="Node" parent="StateChart/Root/Grounded/Roll" unique_id=1243560146]
+[node name="Recovery" type="Node" parent="StateChart/Root/Grounded/Roll" unique_id=1257097732]
 script = ExtResource("5_atm01")
 
-[node name="Go Idle" type="Node" parent="StateChart/Root/Grounded/Roll/Recovery" unique_id=517571505]
+[node name="Go Emerge" type="Node" parent="StateChart/Root/Grounded/Roll/Recovery" unique_id=1223577606]
 script = ExtResource("6_trn01")
-to = NodePath("../../../Idle")
+to = NodePath("../../Emerge")
 delay_in_seconds = "roll_recovery_duration"
 
-[node name="Heal" type="Node" parent="StateChart/Root/Grounded" unique_id=105202822]
+[node name="Emerge" type="Node" parent="StateChart/Root/Grounded/Roll" unique_id=736048648]
+script = ExtResource("5_atm01")
+
+[node name="Go Idle" type="Node" parent="StateChart/Root/Grounded/Roll/Emerge" unique_id=1021386384]
+script = ExtResource("6_trn01")
+to = NodePath("../../../Idle")
+event = &"roll_clear"
+delay_in_seconds = "0.0"
+
+[node name="Go Idle Timeout" type="Node" parent="StateChart/Root/Grounded/Roll/Emerge" unique_id=195691196]
+script = ExtResource("6_trn01")
+to = NodePath("../../../Idle")
+delay_in_seconds = "roll_extension_max"
+
+[node name="Heal" type="Node" parent="StateChart/Root/Grounded" unique_id=146415331]
 script = ExtResource("4_cmp01")
 initial_state = NodePath("Drinking")
 
-[node name="Drinking" type="Node" parent="StateChart/Root/Grounded/Heal" unique_id=1763477439]
+[node name="Drinking" type="Node" parent="StateChart/Root/Grounded/Heal" unique_id=1659893200]
 script = ExtResource("5_atm01")
 
-[node name="Go Recovery" type="Node" parent="StateChart/Root/Grounded/Heal/Drinking" unique_id=1881361050]
+[node name="Go Recovery" type="Node" parent="StateChart/Root/Grounded/Heal/Drinking" unique_id=683503467]
 script = ExtResource("6_trn01")
 to = NodePath("../../Recovery")
 delay_in_seconds = "heal_delay"
 
-[node name="Recovery" type="Node" parent="StateChart/Root/Grounded/Heal" unique_id=782658135]
+[node name="Recovery" type="Node" parent="StateChart/Root/Grounded/Heal" unique_id=1849502280]
 script = ExtResource("5_atm01")
 
-[node name="Go Idle" type="Node" parent="StateChart/Root/Grounded/Heal/Recovery" unique_id=1583615097]
+[node name="Go Idle" type="Node" parent="StateChart/Root/Grounded/Heal/Recovery" unique_id=2056824411]
 script = ExtResource("6_trn01")
 to = NodePath("../../../Idle")
 delay_in_seconds = "heal_recovery_duration"
 
-[node name="Attack" type="Node" parent="StateChart/Root/Grounded" unique_id=1818150779]
+[node name="Attack" type="Node" parent="StateChart/Root/Grounded" unique_id=1240171451]
 script = ExtResource("4_cmp01")
 initial_state = NodePath("Swing1")
 
-[node name="Swing1" type="Node" parent="StateChart/Root/Grounded/Attack" unique_id=1255211977]
+[node name="Swing1" type="Node" parent="StateChart/Root/Grounded/Attack" unique_id=2036186261]
 script = ExtResource("4_cmp01")
 initial_state = NodePath("Windup")
 
-[node name="Windup" type="Node" parent="StateChart/Root/Grounded/Attack/Swing1" unique_id=1344636653]
+[node name="Windup" type="Node" parent="StateChart/Root/Grounded/Attack/Swing1" unique_id=2117572398]
 script = ExtResource("7_atk01")
 
-[node name="Go Hit" type="Node" parent="StateChart/Root/Grounded/Attack/Swing1/Windup" unique_id=83145528]
+[node name="Go Hit" type="Node" parent="StateChart/Root/Grounded/Attack/Swing1/Windup" unique_id=2067168571]
 script = ExtResource("6_trn01")
 to = NodePath("../../Hit")
 delay_in_seconds = "swing1_windup"
 
-[node name="Hit" type="Node" parent="StateChart/Root/Grounded/Attack/Swing1" unique_id=1653528930]
+[node name="Hit" type="Node" parent="StateChart/Root/Grounded/Attack/Swing1" unique_id=1593520725]
 script = ExtResource("7_atk01")
 HITBOX_ACTIVE = true
 
-[node name="Go Recovery" type="Node" parent="StateChart/Root/Grounded/Attack/Swing1/Hit" unique_id=945592423]
+[node name="Go Recovery" type="Node" parent="StateChart/Root/Grounded/Attack/Swing1/Hit" unique_id=298336499]
 script = ExtResource("6_trn01")
 to = NodePath("../../Recovery")
 delay_in_seconds = "swing1_hit"
 
-[node name="Recovery" type="Node" parent="StateChart/Root/Grounded/Attack/Swing1" unique_id=1816992534]
+[node name="Recovery" type="Node" parent="StateChart/Root/Grounded/Attack/Swing1" unique_id=967782038]
 script = ExtResource("7_atk01")
 
-[node name="Go Swing2" type="Node" parent="StateChart/Root/Grounded/Attack/Swing1/Recovery" unique_id=206496248]
+[node name="Go Swing2" type="Node" parent="StateChart/Root/Grounded/Attack/Swing1/Recovery" unique_id=660073984]
 script = ExtResource("6_trn01")
 to = NodePath("../../../Swing2")
 event = &"swing_2"
 delay_in_seconds = "0.0"
 
-[node name="Go Idle" type="Node" parent="StateChart/Root/Grounded/Attack/Swing1/Recovery" unique_id=1793956045]
+[node name="Go Idle" type="Node" parent="StateChart/Root/Grounded/Attack/Swing1/Recovery" unique_id=106194760]
 script = ExtResource("6_trn01")
 to = NodePath("../../../../Idle")
 delay_in_seconds = "swing1_recovery"
 
-[node name="Swing2" type="Node" parent="StateChart/Root/Grounded/Attack" unique_id=475987419]
+[node name="Swing2" type="Node" parent="StateChart/Root/Grounded/Attack" unique_id=2087698045]
 script = ExtResource("4_cmp01")
 initial_state = NodePath("Windup")
 
-[node name="Windup" type="Node" parent="StateChart/Root/Grounded/Attack/Swing2" unique_id=1465886657]
+[node name="Windup" type="Node" parent="StateChart/Root/Grounded/Attack/Swing2" unique_id=2134478714]
 script = ExtResource("7_atk01")
 
-[node name="Go Hit" type="Node" parent="StateChart/Root/Grounded/Attack/Swing2/Windup" unique_id=2047246951]
+[node name="Go Hit" type="Node" parent="StateChart/Root/Grounded/Attack/Swing2/Windup" unique_id=976023399]
 script = ExtResource("6_trn01")
 to = NodePath("../../Hit")
 delay_in_seconds = "swing2_windup"
 
-[node name="Hit" type="Node" parent="StateChart/Root/Grounded/Attack/Swing2" unique_id=859513916]
+[node name="Hit" type="Node" parent="StateChart/Root/Grounded/Attack/Swing2" unique_id=332988834]
 script = ExtResource("7_atk01")
 HITBOX_ACTIVE = true
 
-[node name="Go Recovery" type="Node" parent="StateChart/Root/Grounded/Attack/Swing2/Hit" unique_id=1621548910]
+[node name="Go Recovery" type="Node" parent="StateChart/Root/Grounded/Attack/Swing2/Hit" unique_id=59994406]
 script = ExtResource("6_trn01")
 to = NodePath("../../Recovery")
 delay_in_seconds = "swing2_hit"
 
-[node name="Recovery" type="Node" parent="StateChart/Root/Grounded/Attack/Swing2" unique_id=1523283583]
+[node name="Recovery" type="Node" parent="StateChart/Root/Grounded/Attack/Swing2" unique_id=1043048890]
 script = ExtResource("7_atk01")
 
-[node name="Go Swing3" type="Node" parent="StateChart/Root/Grounded/Attack/Swing2/Recovery" unique_id=1038464277]
+[node name="Go Swing3" type="Node" parent="StateChart/Root/Grounded/Attack/Swing2/Recovery" unique_id=293388151]
 script = ExtResource("6_trn01")
 to = NodePath("../../../Swing3")
 event = &"swing_3"
 delay_in_seconds = "0.0"
 
-[node name="Go Idle" type="Node" parent="StateChart/Root/Grounded/Attack/Swing2/Recovery" unique_id=456969336]
+[node name="Go Idle" type="Node" parent="StateChart/Root/Grounded/Attack/Swing2/Recovery" unique_id=281028449]
 script = ExtResource("6_trn01")
 to = NodePath("../../../../Idle")
 delay_in_seconds = "swing2_recovery"
 
-[node name="Swing3" type="Node" parent="StateChart/Root/Grounded/Attack" unique_id=917870581]
+[node name="Swing3" type="Node" parent="StateChart/Root/Grounded/Attack" unique_id=1905734203]
 script = ExtResource("4_cmp01")
 initial_state = NodePath("Windup")
 
-[node name="Windup" type="Node" parent="StateChart/Root/Grounded/Attack/Swing3" unique_id=1957497932]
+[node name="Windup" type="Node" parent="StateChart/Root/Grounded/Attack/Swing3" unique_id=1877401671]
 script = ExtResource("7_atk01")
 
-[node name="Go Hit" type="Node" parent="StateChart/Root/Grounded/Attack/Swing3/Windup" unique_id=949716181]
+[node name="Go Hit" type="Node" parent="StateChart/Root/Grounded/Attack/Swing3/Windup" unique_id=1633621482]
 script = ExtResource("6_trn01")
 to = NodePath("../../Hit")
 delay_in_seconds = "swing3_windup"
 
-[node name="Hit" type="Node" parent="StateChart/Root/Grounded/Attack/Swing3" unique_id=343563358]
+[node name="Hit" type="Node" parent="StateChart/Root/Grounded/Attack/Swing3" unique_id=900513073]
 script = ExtResource("7_atk01")
 HITBOX_ACTIVE = true
 
-[node name="Go Recovery" type="Node" parent="StateChart/Root/Grounded/Attack/Swing3/Hit" unique_id=1213872192]
+[node name="Go Recovery" type="Node" parent="StateChart/Root/Grounded/Attack/Swing3/Hit" unique_id=1852942754]
 script = ExtResource("6_trn01")
 to = NodePath("../../Recovery")
 delay_in_seconds = "swing3_hit"
 
-[node name="Recovery" type="Node" parent="StateChart/Root/Grounded/Attack/Swing3" unique_id=994558760]
+[node name="Recovery" type="Node" parent="StateChart/Root/Grounded/Attack/Swing3" unique_id=614065882]
 script = ExtResource("7_atk01")
 
-[node name="Go Idle" type="Node" parent="StateChart/Root/Grounded/Attack/Swing3/Recovery" unique_id=186794205]
+[node name="Go Idle" type="Node" parent="StateChart/Root/Grounded/Attack/Swing3/Recovery" unique_id=1156868579]
 script = ExtResource("6_trn01")
 to = NodePath("../../../../Idle")
 delay_in_seconds = "swing3_recovery"
 
-[node name="Airborne" type="Node" parent="StateChart/Root" unique_id=1911611284]
+[node name="Airborne" type="Node" parent="StateChart/Root" unique_id=1848842022]
 script = ExtResource("5_atm01")
 
-[node name="Go Grounded" type="Node" parent="StateChart/Root/Airborne" unique_id=1927918956]
+[node name="Go Grounded" type="Node" parent="StateChart/Root/Airborne" unique_id=751341564]
 script = ExtResource("6_trn01")
 to = NodePath("../../Grounded")
 event = &"landed"
 delay_in_seconds = "0.0"
 
-[node name="Hurt" type="Node" parent="StateChart/Root" unique_id=2012440353]
+[node name="Hurt" type="Node" parent="StateChart/Root" unique_id=1319060162]
 script = ExtResource("4_cmp01")
 initial_state = NodePath("Stagger")
 
-[node name="Stagger" type="Node" parent="StateChart/Root/Hurt" unique_id=1955224195]
+[node name="Stagger" type="Node" parent="StateChart/Root/Hurt" unique_id=1045833302]
 script = ExtResource("5_atm01")
 
-[node name="Go Invulnerable" type="Node" parent="StateChart/Root/Hurt/Stagger" unique_id=1296289729]
+[node name="Go Invulnerable" type="Node" parent="StateChart/Root/Hurt/Stagger" unique_id=1241145531]
 script = ExtResource("6_trn01")
 to = NodePath("../../Invulnerable")
 delay_in_seconds = "hurt_duration"
 
-[node name="Invulnerable" type="Node" parent="StateChart/Root/Hurt" unique_id=755725320]
+[node name="Invulnerable" type="Node" parent="StateChart/Root/Hurt" unique_id=1810219220]
 script = ExtResource("5_atm01")
 
-[node name="Go Grounded" type="Node" parent="StateChart/Root/Hurt/Invulnerable" unique_id=281693181]
+[node name="Go Grounded" type="Node" parent="StateChart/Root/Hurt/Invulnerable" unique_id=1443271979]
 script = ExtResource("6_trn01")
 to = NodePath("../../../Grounded")
 delay_in_seconds = "hurt_iframe_duration"
 
-[node name="Dead" type="Node" parent="StateChart/Root" unique_id=2007201340]
+[node name="Dead" type="Node" parent="StateChart/Root" unique_id=1485809248]
 script = ExtResource("5_atm01")
 
 [connection signal="area_entered" from="MeleeHitbox" to="MeleeHitbox" method="_on_area_entered"]
+[connection signal="body_entered" from="MeleeHitbox" to="MeleeHitbox" method="_on_body_entered"]
+[connection signal="state_entered" from="StateChart/Root/Grounded/Idle" to="." method="_on_animation_state_entered" binds= [&"idle"]]
 [connection signal="state_physics_processing" from="StateChart/Root/Grounded/Idle" to="." method="_on_idle_state_physics_processing"]
+[connection signal="state_entered" from="StateChart/Root/Grounded/Run" to="." method="_on_animation_state_entered" binds= [&"run"]]
 [connection signal="state_physics_processing" from="StateChart/Root/Grounded/Run" to="." method="_on_run_state_physics_processing"]
 [connection signal="state_entered" from="StateChart/Root/Grounded/Roll" to="." method="_on_roll_state_entered"]
+[connection signal="state_entered" from="StateChart/Root/Grounded/Roll" to="." method="_on_animation_state_entered" binds= [&"roll"]]
 [connection signal="state_exited" from="StateChart/Root/Grounded/Roll" to="." method="_on_roll_state_exited"]
 [connection signal="state_entered" from="StateChart/Root/Grounded/Roll/Invulnerable" to="." method="_on_invulnerable_state_entered"]
 [connection signal="state_exited" from="StateChart/Root/Grounded/Roll/Invulnerable" to="." method="_on_invulnerable_state_exited"]
+[connection signal="state_physics_processing" from="StateChart/Root/Grounded/Roll/Emerge" to="." method="_on_roll_emerge_state_physics_processing"]
 [connection signal="state_entered" from="StateChart/Root/Grounded/Heal" to="." method="_on_heal_state_entered"]
+[connection signal="state_entered" from="StateChart/Root/Grounded/Heal" to="." method="_on_animation_state_entered" binds= [&"drinking"]]
 [connection signal="state_physics_processing" from="StateChart/Root/Grounded/Heal/Drinking" to="." method="_on_heal_state_physics_processing"]
 [connection signal="state_entered" from="StateChart/Root/Grounded/Heal/Recovery" to="." method="_on_heal_recovery_state_entered"]
 [connection signal="state_physics_processing" from="StateChart/Root/Grounded/Heal/Recovery" to="." method="_on_heal_state_physics_processing"]
 [connection signal="state_entered" from="StateChart/Root/Grounded/Attack/Swing1" to="." method="_on_swing_1_state_entered"]
 [connection signal="state_entered" from="StateChart/Root/Grounded/Attack/Swing1/Windup" to="StateChart/Root/Grounded/Attack/Swing1/Windup" method="_on_state_entered"]
+[connection signal="state_entered" from="StateChart/Root/Grounded/Attack/Swing1/Windup" to="." method="_on_animation_state_entered" binds= [&"swing1-windup"]]
 [connection signal="state_exited" from="StateChart/Root/Grounded/Attack/Swing1/Windup" to="StateChart/Root/Grounded/Attack/Swing1/Windup" method="_on_state_exited"]
 [connection signal="state_entered" from="StateChart/Root/Grounded/Attack/Swing1/Hit" to="StateChart/Root/Grounded/Attack/Swing1/Hit" method="_on_state_entered"]
+[connection signal="state_entered" from="StateChart/Root/Grounded/Attack/Swing1/Hit" to="." method="_on_animation_state_entered" binds= [&"swing1-hit"]]
 [connection signal="state_exited" from="StateChart/Root/Grounded/Attack/Swing1/Hit" to="StateChart/Root/Grounded/Attack/Swing1/Hit" method="_on_state_exited"]
 [connection signal="state_entered" from="StateChart/Root/Grounded/Attack/Swing1/Recovery" to="StateChart/Root/Grounded/Attack/Swing1/Recovery" method="_on_state_entered"]
+[connection signal="state_entered" from="StateChart/Root/Grounded/Attack/Swing1/Recovery" to="." method="_on_animation_state_entered" binds= [&"swing1-recovery"]]
 [connection signal="state_exited" from="StateChart/Root/Grounded/Attack/Swing1/Recovery" to="StateChart/Root/Grounded/Attack/Swing1/Recovery" method="_on_state_exited"]
 [connection signal="state_physics_processing" from="StateChart/Root/Grounded/Attack/Swing1/Recovery" to="." method="_on_swing_1_recovery_state_physics_processing"]
 [connection signal="state_entered" from="StateChart/Root/Grounded/Attack/Swing2" to="." method="_on_swing_2_state_entered"]
 [connection signal="state_entered" from="StateChart/Root/Grounded/Attack/Swing2/Windup" to="StateChart/Root/Grounded/Attack/Swing2/Windup" method="_on_state_entered"]
+[connection signal="state_entered" from="StateChart/Root/Grounded/Attack/Swing2/Windup" to="." method="_on_animation_state_entered" binds= [&"swing2_windup"]]
 [connection signal="state_exited" from="StateChart/Root/Grounded/Attack/Swing2/Windup" to="StateChart/Root/Grounded/Attack/Swing2/Windup" method="_on_state_exited"]
 [connection signal="state_entered" from="StateChart/Root/Grounded/Attack/Swing2/Hit" to="StateChart/Root/Grounded/Attack/Swing2/Hit" method="_on_state_entered"]
+[connection signal="state_entered" from="StateChart/Root/Grounded/Attack/Swing2/Hit" to="." method="_on_animation_state_entered" binds= [&"swing2-hit"]]
 [connection signal="state_exited" from="StateChart/Root/Grounded/Attack/Swing2/Hit" to="StateChart/Root/Grounded/Attack/Swing2/Hit" method="_on_state_exited"]
 [connection signal="state_entered" from="StateChart/Root/Grounded/Attack/Swing2/Recovery" to="StateChart/Root/Grounded/Attack/Swing2/Recovery" method="_on_state_entered"]
+[connection signal="state_entered" from="StateChart/Root/Grounded/Attack/Swing2/Recovery" to="." method="_on_animation_state_entered" binds= [&"swing2-recovery"]]
 [connection signal="state_exited" from="StateChart/Root/Grounded/Attack/Swing2/Recovery" to="StateChart/Root/Grounded/Attack/Swing2/Recovery" method="_on_state_exited"]
 [connection signal="state_physics_processing" from="StateChart/Root/Grounded/Attack/Swing2/Recovery" to="." method="_on_swing_2_recovery_state_physics_processing"]
 [connection signal="state_entered" from="StateChart/Root/Grounded/Attack/Swing3" to="." method="_on_swing_3_state_entered"]
 [connection signal="state_entered" from="StateChart/Root/Grounded/Attack/Swing3/Windup" to="StateChart/Root/Grounded/Attack/Swing3/Windup" method="_on_state_entered"]
+[connection signal="state_entered" from="StateChart/Root/Grounded/Attack/Swing3/Windup" to="." method="_on_animation_state_entered" binds= [&"swing3-windup"]]
 [connection signal="state_exited" from="StateChart/Root/Grounded/Attack/Swing3/Windup" to="StateChart/Root/Grounded/Attack/Swing3/Windup" method="_on_state_exited"]
 [connection signal="state_entered" from="StateChart/Root/Grounded/Attack/Swing3/Hit" to="StateChart/Root/Grounded/Attack/Swing3/Hit" method="_on_state_entered"]
+[connection signal="state_entered" from="StateChart/Root/Grounded/Attack/Swing3/Hit" to="." method="_on_animation_state_entered" binds= [&"swing3-hit"]]
 [connection signal="state_exited" from="StateChart/Root/Grounded/Attack/Swing3/Hit" to="StateChart/Root/Grounded/Attack/Swing3/Hit" method="_on_state_exited"]
 [connection signal="state_entered" from="StateChart/Root/Grounded/Attack/Swing3/Recovery" to="StateChart/Root/Grounded/Attack/Swing3/Recovery" method="_on_state_entered"]
+[connection signal="state_entered" from="StateChart/Root/Grounded/Attack/Swing3/Recovery" to="." method="_on_animation_state_entered" binds= [&"swing3-recovery"]]
 [connection signal="state_exited" from="StateChart/Root/Grounded/Attack/Swing3/Recovery" to="StateChart/Root/Grounded/Attack/Swing3/Recovery" method="_on_state_exited"]
+[connection signal="state_entered" from="StateChart/Root/Airborne" to="." method="_on_animation_state_entered" binds= [&"airbone"]]
 [connection signal="state_physics_processing" from="StateChart/Root/Airborne" to="." method="_on_airborne_state_physics_processing"]
 [connection signal="state_entered" from="StateChart/Root/Hurt" to="." method="_on_hurt_state_entered"]
+[connection signal="state_entered" from="StateChart/Root/Hurt" to="." method="_on_animation_state_entered" binds= [&"hurt"]]
 [connection signal="state_physics_processing" from="StateChart/Root/Hurt/Stagger" to="." method="_on_hurt_state_physics_processing"]
 [connection signal="state_entered" from="StateChart/Root/Hurt/Invulnerable" to="." method="_on_invulnerable_state_entered"]
 [connection signal="state_exited" from="StateChart/Root/Hurt/Invulnerable" to="." method="_on_invulnerable_state_exited"]
 [connection signal="state_entered" from="StateChart/Root/Dead" to="." method="_on_dead_state_entered"]
+[connection signal="state_entered" from="StateChart/Root/Dead" to="." method="_on_animation_state_entered" binds= [&"death"]]

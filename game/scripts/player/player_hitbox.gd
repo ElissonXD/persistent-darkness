@@ -3,8 +3,11 @@ extends MeleeHitbox
 
 # Hitbox do player. Igual à MeleeHitbox (as AttackPhase ligam e desligam do mesmo jeito), mas
 # entrega o dano no formato do boss: take_damage(amount, stagger, element, buildup).
-# O boss tem outras áreas na mesma camada (MeleeHitbox, AreaWave, ThrownSword) que NÃO podem
-# receber dano, então só vale a hurtbox dele: uma Area2D chamada Hurtbox, cujo dono tem take_damage.
+# Acerta o boss de dois jeitos (o mesmo alvo só leva um golpe por ativação, ver hit_targets):
+#   - pelo corpo dele (CharacterBody2D na camada 3): funciona mesmo sem hurtbox na cena do boss
+#   - por uma Area2D chamada Hurtbox, se o boss tiver uma
+# As outras áreas do boss (MeleeHitbox, AreaWave, ThrownSword) NÃO recebem dano.
+# Os dois sinais (area_entered e body_entered) são ligados na aba Sinais do player.tscn.
 
 # Mapa do efeito da arma (PlayerStats.ON_HIT_EFFECTS) para o elemento que o boss entende
 const ELEMENT_BY_EFFECT : Dictionary = {
@@ -19,11 +22,16 @@ var stagger : float = 0.0
 var buildups : Dictionary = {}
 
 func _on_area_entered(area: Area2D) -> void:
-	if not active or area.name != &"Hurtbox":
-		return
+	if area.name == &"Hurtbox":
+		deal_hit(area.owner)
 
-	var target = area.owner
-	if target == null or target in hit_targets or not target.has_method("take_damage"):
+# Corpo de inimigo (camada 3). O próprio player é ignorado (a cena de teste põe o corpo dele nessa camada)
+func _on_body_entered(body: Node2D) -> void:
+	if not body.is_in_group("player"):
+		deal_hit(body)
+
+func deal_hit(target: Node) -> void:
+	if not active or target == null or target in hit_targets or not target.has_method("take_damage"):
 		return
 
 	hit_targets.append(target)
