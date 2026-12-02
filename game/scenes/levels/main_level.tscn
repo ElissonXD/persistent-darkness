@@ -1,10 +1,15 @@
 [gd_scene format=3 uid="uid://dkxp33s2kksmi"]
 
 [ext_resource type="PackedScene" uid="uid://8mvh8343eyu3" path="res://game/scenes/enemies/boss.tscn" id="2_rhup1"]
-[ext_resource type="PackedScene" uid="uid://hqtd1c7k1d2l" path="res://game/scenes/player/player.tscn" id="4_y6h0r"]
+[ext_resource type="Script" uid="uid://dddt7ecqhvuec" path="res://game/scripts/player/player_stats.gd" id="4_obyst"]
+[ext_resource type="PackedScene" uid="uid://brsy0sjtv88xm" path="res://game/scenes/player/player.tscn" id="4_y6h0r"]
 [ext_resource type="Script" uid="uid://dtqhxa6pjjkeo" path="res://game/scripts/player/camera_2d.gd" id="5_56eqj"]
 [ext_resource type="PackedScene" uid="uid://dtsjd12o23aht" path="res://game/scenes/ui/hud.tscn" id="5_fv2ru"]
 [ext_resource type="PackedScene" uid="uid://dxqgme1q33dhc" path="res://game/scenes/levels/main_arena.tscn" id="7_arena"]
+[ext_resource type="PackedScene" uid="uid://bnuxes5anq6i7" path="res://game/scenes/projectiles/swords_area.tscn" id="7_fxjlo"]
+
+[sub_resource type="Resource" id="Resource_y6h0r"]
+script = ExtResource("4_obyst")
 
 [node name="MainLevel" type="Node2D" unique_id=1301530298]
 
@@ -16,9 +21,9 @@
 position = Vector2(864, 524.7)
 scale = Vector2(0.7, 0.7)
 
-[node name="Player" parent="World2D" unique_id=116187027 node_paths=PackedStringArray("death_screen") instance=ExtResource("4_y6h0r")]
+[node name="Player" parent="World2D" unique_id=116187027 instance=ExtResource("4_y6h0r")]
 position = Vector2(288, 596)
-death_screen = NodePath("../../UI/UI/DeathUpgradeMenu")
+STATS = SubResource("Resource_y6h0r")
 
 [node name="Camera2D" type="Camera2D" parent="World2D/Player" unique_id=2040716281]
 position = Vector2(-288, -596)
@@ -31,3 +36,8 @@ boundary_node_path = NodePath("../../../MainArena/CameraBoundary")
 background_node_path = NodePath("../../../MainArena/Sky/Sky1/sky1")
 
 [node name="UI" parent="." unique_id=2020152070 instance=ExtResource("5_fv2ru")]
+
+[node name="SwordsArea" parent="." unique_id=730430638 instance=ExtResource("7_fxjlo")]
+position = Vector2(1, 645)
+scale = Vector2(4, 1)
+SPACE_BETWEEN = 150.0

@@ -52,6 +52,7 @@ const ENEMY_LAYER : int = 3
 
 @onready var hurt: CompoundState = $StateChart/Root/Hurt
 
+signal died
 
 var facing : float = 1.0
 var invulnerable : bool = false
@@ -114,8 +115,7 @@ func _on_swing_3_state_entered() -> void:
 
 func _on_dead_state_entered() -> void:
 	velocity.x = 0
-'''
-
+	died.emit()
 
 # state_entered de Hurt (qualquer estado -> Hurt pelo evento hurt). As durações entram aqui (estado
 # pai); o empurrão é aplicado e vai diminuindo até zero ao longo do Stagger

@@ -241,7 +241,7 @@ tracks/2/keys = {
 
 [sub_resource type="Animation" id="Animation_combo_a_gap"]
 resource_name = "combo_a_gap"
-length = 0.35
+length = 0.7
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -281,7 +281,7 @@ tracks/2/keys = {
 
 [sub_resource type="Animation" id="Animation_combo_a_hit1"]
 resource_name = "combo_a_hit1"
-length = 0.15
+length = 0.3
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -321,7 +321,7 @@ tracks/2/keys = {
 
 [sub_resource type="Animation" id="Animation_combo_a_hit2"]
 resource_name = "combo_a_hit2"
-length = 0.15
+length = 0.3
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -361,7 +361,6 @@ tracks/2/keys = {
 
 [sub_resource type="Animation" id="Animation_combo_a_recovery"]
 resource_name = "combo_a_recovery"
-length = 0.5
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -401,7 +400,7 @@ tracks/2/keys = {
 
 [sub_resource type="Animation" id="Animation_combo_a_telegraphy"]
 resource_name = "combo_a_telegraphy"
-length = 0.6
+length = 1.2
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -441,7 +440,7 @@ tracks/2/keys = {
 
 [sub_resource type="Animation" id="Animation_combo_b_gap"]
 resource_name = "combo_b_gap"
-length = 0.35
+length = 0.7
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -481,7 +480,7 @@ tracks/2/keys = {
 
 [sub_resource type="Animation" id="Animation_combo_b_hit1"]
 resource_name = "combo_b_hit1"
-length = 0.15
+length = 0.3
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -521,7 +520,7 @@ tracks/2/keys = {
 
 [sub_resource type="Animation" id="Animation_combo_b_hit2"]
 resource_name = "combo_b_hit2"
-length = 0.15
+length = 0.3
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -561,7 +560,6 @@ tracks/2/keys = {
 
 [sub_resource type="Animation" id="Animation_combo_b_recovery"]
 resource_name = "combo_b_recovery"
-length = 0.5
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -601,7 +599,7 @@ tracks/2/keys = {
 
 [sub_resource type="Animation" id="Animation_combo_b_telegraphy"]
 resource_name = "combo_b_telegraphy"
-length = 0.3
+length = 0.6
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -3027,10 +3025,24 @@ MEDIUM_ATTACKS_2 = Array[String](["go_stinger"])
 CLOSE_ATTACKS_2 = Array[String](["go_combo_b"])
 EXCLUSIVE_ATTACKS = Array[String](["go_to_sword_spawn"])
 WALK_MAX_DURATION = 1.0
+COMBO_A_TELEGRAPHY = 1.2
+COMBO_A_HIT = 0.3
+COMBO_A_GAP = 0.7
+COMBO_A_RECOVERY = 1.0
+COMBO_A_DAMAGE = 24
+UPPERCUT_DAMAGE = 32
 POWER_WAVE_TELEGRAPHY = 1.0
 POWER_WAVE_GAP = 1.0
+COMBO_B_TELEGRAPHY = 0.6
+COMBO_B_HIT = 0.3
+COMBO_B_GAP = 0.7
+COMBO_B_RECOVERY = 1.0
+COMBO_B_DAMAGE = 24
 STINGER_SPEED = 700.0
 STINGER_HIT = 0.5
+STINGER_DAMAGE = 32
+SWORD_THROW_DAMAGE = 20
+AREA_ATTACK_DAMAGE = 28
 SWORD_SPAWN_TELEGRAPHY = 1.5
 SWORD_SPAWN_HIT = 2.5
 SWORD_SPAWN_GAP = 1.5
@@ -3797,22 +3809,22 @@ delay_in_seconds = "0.0"
 [connection signal="state_entered" from="StateChart/Root/Machine/Attack1/PowerWaveA/Telegraphy" to="." method="_on_attack_phase_entered"]
 [connection signal="state_entered" from="StateChart/Root/Machine/Attack1/PowerWaveA/Telegraphy" to="StateChart/Root/Machine/Attack1/PowerWaveA/Telegraphy" method="_on_state_entered"]
 [connection signal="state_exited" from="StateChart/Root/Machine/Attack1/PowerWaveA/Telegraphy" to="StateChart/Root/Machine/Attack1/PowerWaveA/Telegraphy" method="_on_state_exited"]
-[connection signal="state_entered" from="StateChart/Root/Machine/Attack1/PowerWaveA/Hit1" to="." method="on_power_waveA_enter"]
 [connection signal="state_entered" from="StateChart/Root/Machine/Attack1/PowerWaveA/Hit1" to="." method="_on_attack_phase_entered"]
+[connection signal="state_entered" from="StateChart/Root/Machine/Attack1/PowerWaveA/Hit1" to="." method="on_power_waveA_enter"]
 [connection signal="state_entered" from="StateChart/Root/Machine/Attack1/PowerWaveA/Hit1" to="StateChart/Root/Machine/Attack1/PowerWaveA/Hit1" method="_on_state_entered"]
 [connection signal="state_exited" from="StateChart/Root/Machine/Attack1/PowerWaveA/Hit1" to="StateChart/Root/Machine/Attack1/PowerWaveA/Hit1" method="_on_state_exited"]
 [connection signal="state_entered" from="StateChart/Root/Machine/Attack1/PowerWaveA/Gap1" to="." method="_on_attack_phase_entered"]
 [connection signal="state_entered" from="StateChart/Root/Machine/Attack1/PowerWaveA/Gap1" to="StateChart/Root/Machine/Attack1/PowerWaveA/Gap1" method="_on_state_entered"]
-[connection signal="state_entered" from="StateChart/Root/Machine/Attack1/PowerWaveA/Hit2" to="." method="on_power_waveA_enter"]
 [connection signal="state_entered" from="StateChart/Root/Machine/Attack1/PowerWaveA/Hit2" to="." method="_on_attack_phase_entered"]
+[connection signal="state_entered" from="StateChart/Root/Machine/Attack1/PowerWaveA/Hit2" to="." method="on_power_waveA_enter"]
 [connection signal="state_entered" from="StateChart/Root/Machine/Attack1/PowerWaveA/Hit2" to="StateChart/Root/Machine/Attack1/PowerWaveA/Hit2" method="_on_state_entered"]
 [connection signal="state_exited" from="StateChart/Root/Machine/Attack1/PowerWaveA/Hit2" to="StateChart/Root/Machine/Attack1/PowerWaveA/Hit2" method="_on_state_exited"]
 [connection signal="state_physics_processing" from="StateChart/Root/Machine/Attack1/PowerWaveA/Hit2" to="." method="on_power_waveA_physics_processing"]
 [connection signal="state_entered" from="StateChart/Root/Machine/Attack1/PowerWaveA/Gap2" to="." method="_on_attack_phase_entered"]
 [connection signal="state_entered" from="StateChart/Root/Machine/Attack1/PowerWaveA/Gap2" to="StateChart/Root/Machine/Attack1/PowerWaveA/Gap2" method="_on_state_entered"]
 [connection signal="state_exited" from="StateChart/Root/Machine/Attack1/PowerWaveA/Gap2" to="StateChart/Root/Machine/Attack1/PowerWaveA/Gap2" method="_on_state_exited"]
-[connection signal="state_entered" from="StateChart/Root/Machine/Attack1/PowerWaveA/Hit3" to="." method="on_power_waveA_enter"]
 [connection signal="state_entered" from="StateChart/Root/Machine/Attack1/PowerWaveA/Hit3" to="." method="_on_attack_phase_entered"]
+[connection signal="state_entered" from="StateChart/Root/Machine/Attack1/PowerWaveA/Hit3" to="." method="on_power_waveA_enter"]
 [connection signal="state_entered" from="StateChart/Root/Machine/Attack1/PowerWaveA/Hit3" to="StateChart/Root/Machine/Attack1/PowerWaveA/Hit3" method="_on_state_entered"]
 [connection signal="state_exited" from="StateChart/Root/Machine/Attack1/PowerWaveA/Hit3" to="StateChart/Root/Machine/Attack1/PowerWaveA/Hit3" method="_on_state_exited"]
 [connection signal="state_physics_processing" from="StateChart/Root/Machine/Attack1/PowerWaveA/Hit3" to="." method="on_power_waveA_physics_processing"]
@@ -3837,8 +3849,8 @@ delay_in_seconds = "0.0"
 [connection signal="state_entered" from="StateChart/Root/Machine/Attack1/Uppercut/Telegraphy" to="." method="_on_attack_phase_entered"]
 [connection signal="state_entered" from="StateChart/Root/Machine/Attack1/Uppercut/Telegraphy" to="StateChart/Root/Machine/Attack1/Uppercut/Telegraphy" method="_on_state_entered"]
 [connection signal="state_exited" from="StateChart/Root/Machine/Attack1/Uppercut/Telegraphy" to="StateChart/Root/Machine/Attack1/Uppercut/Telegraphy" method="_on_state_exited"]
-[connection signal="state_entered" from="StateChart/Root/Machine/Attack1/Uppercut/Hit" to="." method="on_uppercut_hit_enter"]
 [connection signal="state_entered" from="StateChart/Root/Machine/Attack1/Uppercut/Hit" to="." method="_on_attack_phase_entered"]
+[connection signal="state_entered" from="StateChart/Root/Machine/Attack1/Uppercut/Hit" to="." method="on_uppercut_hit_enter"]
 [connection signal="state_entered" from="StateChart/Root/Machine/Attack1/Uppercut/Hit" to="StateChart/Root/Machine/Attack1/Uppercut/Hit" method="_on_state_entered"]
 [connection signal="state_exited" from="StateChart/Root/Machine/Attack1/Uppercut/Hit" to="StateChart/Root/Machine/Attack1/Uppercut/Hit" method="_on_state_exited"]
 [connection signal="state_physics_processing" from="StateChart/Root/Machine/Attack1/Uppercut/Hit" to="." method="on_uppercut_physics_processing"]
@@ -3849,12 +3861,12 @@ delay_in_seconds = "0.0"
 [connection signal="state_entered" from="StateChart/Root/Machine/Attack1/SwordThrow/Telegraphy" to="." method="_on_attack_phase_entered"]
 [connection signal="state_entered" from="StateChart/Root/Machine/Attack1/SwordThrow/Telegraphy" to="StateChart/Root/Machine/Attack1/SwordThrow/Telegraphy" method="_on_state_entered"]
 [connection signal="state_exited" from="StateChart/Root/Machine/Attack1/SwordThrow/Telegraphy" to="StateChart/Root/Machine/Attack1/SwordThrow/Telegraphy" method="_on_state_exited"]
-[connection signal="state_entered" from="StateChart/Root/Machine/Attack1/SwordThrow/Outward" to="." method="on_sword_throw_outward_enter"]
 [connection signal="state_entered" from="StateChart/Root/Machine/Attack1/SwordThrow/Outward" to="." method="_on_attack_phase_entered"]
+[connection signal="state_entered" from="StateChart/Root/Machine/Attack1/SwordThrow/Outward" to="." method="on_sword_throw_outward_enter"]
 [connection signal="state_entered" from="StateChart/Root/Machine/Attack1/SwordThrow/Outward" to="StateChart/Root/Machine/Attack1/SwordThrow/Outward" method="_on_state_entered"]
 [connection signal="state_exited" from="StateChart/Root/Machine/Attack1/SwordThrow/Outward" to="StateChart/Root/Machine/Attack1/SwordThrow/Outward" method="_on_state_exited"]
-[connection signal="state_entered" from="StateChart/Root/Machine/Attack1/SwordThrow/Return" to="." method="on_sword_throw_return_enter"]
 [connection signal="state_entered" from="StateChart/Root/Machine/Attack1/SwordThrow/Return" to="." method="_on_attack_phase_entered"]
+[connection signal="state_entered" from="StateChart/Root/Machine/Attack1/SwordThrow/Return" to="." method="on_sword_throw_return_enter"]
 [connection signal="state_entered" from="StateChart/Root/Machine/Attack1/SwordThrow/Return" to="StateChart/Root/Machine/Attack1/SwordThrow/Return" method="_on_state_entered"]
 [connection signal="state_exited" from="StateChart/Root/Machine/Attack1/SwordThrow/Return" to="." method="on_sword_throw_exit"]
 [connection signal="state_exited" from="StateChart/Root/Machine/Attack1/SwordThrow/Return" to="StateChart/Root/Machine/Attack1/SwordThrow/Return" method="_on_state_exited"]
@@ -3880,15 +3892,15 @@ delay_in_seconds = "0.0"
 [connection signal="state_entered" from="StateChart/Root/Machine/Attack2/PowerWaveB/Telegraphy" to="." method="_on_attack_phase_entered"]
 [connection signal="state_entered" from="StateChart/Root/Machine/Attack2/PowerWaveB/Telegraphy" to="StateChart/Root/Machine/Attack2/PowerWaveB/Telegraphy" method="_on_state_entered"]
 [connection signal="state_exited" from="StateChart/Root/Machine/Attack2/PowerWaveB/Telegraphy" to="StateChart/Root/Machine/Attack2/PowerWaveB/Telegraphy" method="_on_state_exited"]
-[connection signal="state_entered" from="StateChart/Root/Machine/Attack2/PowerWaveB/Hit1" to="." method="on_power_waveB_enter"]
 [connection signal="state_entered" from="StateChart/Root/Machine/Attack2/PowerWaveB/Hit1" to="." method="_on_attack_phase_entered"]
+[connection signal="state_entered" from="StateChart/Root/Machine/Attack2/PowerWaveB/Hit1" to="." method="on_power_waveB_enter"]
 [connection signal="state_entered" from="StateChart/Root/Machine/Attack2/PowerWaveB/Hit1" to="StateChart/Root/Machine/Attack2/PowerWaveB/Hit1" method="_on_state_entered"]
 [connection signal="state_exited" from="StateChart/Root/Machine/Attack2/PowerWaveB/Hit1" to="StateChart/Root/Machine/Attack2/PowerWaveB/Hit1" method="_on_state_exited"]
 [connection signal="state_entered" from="StateChart/Root/Machine/Attack2/PowerWaveB/Gap1" to="." method="_on_attack_phase_entered"]
 [connection signal="state_entered" from="StateChart/Root/Machine/Attack2/PowerWaveB/Gap1" to="StateChart/Root/Machine/Attack2/PowerWaveB/Gap1" method="_on_state_entered"]
 [connection signal="state_exited" from="StateChart/Root/Machine/Attack2/PowerWaveB/Gap1" to="StateChart/Root/Machine/Attack2/PowerWaveB/Gap1" method="_on_state_exited"]
-[connection signal="state_entered" from="StateChart/Root/Machine/Attack2/PowerWaveB/Hit2" to="." method="on_power_waveB_enter"]
 [connection signal="state_entered" from="StateChart/Root/Machine/Attack2/PowerWaveB/Hit2" to="." method="_on_attack_phase_entered"]
+[connection signal="state_entered" from="StateChart/Root/Machine/Attack2/PowerWaveB/Hit2" to="." method="on_power_waveB_enter"]
 [connection signal="state_entered" from="StateChart/Root/Machine/Attack2/PowerWaveB/Hit2" to="StateChart/Root/Machine/Attack2/PowerWaveB/Hit2" method="_on_state_entered"]
 [connection signal="state_exited" from="StateChart/Root/Machine/Attack2/PowerWaveB/Hit2" to="StateChart/Root/Machine/Attack2/PowerWaveB/Hit2" method="_on_state_exited"]
 [connection signal="state_entered" from="StateChart/Root/Machine/Attack2/PowerWaveB/Recovery" to="." method="_on_attack_phase_entered"]
