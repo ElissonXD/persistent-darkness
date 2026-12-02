@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://8mvh8343eyu3" path="res://game/scenes/enemies/boss.tscn" id="3_boss"]
 [ext_resource type="Script" uid="uid://dakprhddggrlu" path="res://game/scripts/test/boss_player_test_target.gd" id="4_boss_test"]
 [ext_resource type="Script" uid="uid://dddt7ecqhvuec" path="res://game/scripts/player/player_stats.gd" id="5_a7eoh"]
-[ext_resource type="PackedScene" path="res://game/scenes/player/player.tscn" id="5_player"]
+[ext_resource type="PackedScene" uid="uid://hqtd1c7k1d2l" path="res://game/scenes/player/player.tscn" id="5_player"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
 size = Vector2(3000, 100)

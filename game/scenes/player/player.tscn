@@ -7,974 +7,8 @@
 [ext_resource type="Script" uid="uid://cytafq8i1y8qm" path="res://addons/godot_state_charts/atomic_state.gd" id="5_atm01"]
 [ext_resource type="Script" uid="uid://cf1nsco3w0mf6" path="res://addons/godot_state_charts/transition.gd" id="6_trn01"]
 [ext_resource type="Script" uid="uid://b411mffelg75g" path="res://game/scripts/enemies/attacks/attack_phase.gd" id="7_atk01"]
-[ext_resource type="Script" path="res://game/scripts/player/player_hitbox.gd" id="8_mhb01"]
-[ext_resource type="Texture2D" uid="uid://da63t5ckvjp27" path="res://assets/sprites/player/airbone.png" id="9_l1lto"]
-[ext_resource type="Texture2D" uid="uid://bak64myg1k2sa" path="res://assets/sprites/player/hurt.png" id="9_xgnyu"]
-[ext_resource type="Texture2D" uid="uid://c6usgatrfy424" path="res://assets/sprites/player/idle.png" id="10_1ttq0"]
-[ext_resource type="Texture2D" uid="uid://b8vmsnl77e05x" path="res://assets/sprites/player/death.png" id="10_8cobe"]
-[ext_resource type="Texture2D" uid="uid://br36uib3rmshw" path="res://assets/sprites/player/drinking.png" id="11_hoixd"]
-[ext_resource type="Texture2D" uid="uid://bbdpbmt5m2oqi" path="res://assets/sprites/player/roll-full.png" id="13_8cobe"]
-[ext_resource type="Texture2D" uid="uid://bxvb2aky3bmda" path="res://assets/sprites/player/swing1-hit.png" id="14_7ojom"]
-[ext_resource type="Texture2D" uid="uid://cdjkpicyfelx" path="res://assets/sprites/player/run.png" id="14_bg86m"]
-[ext_resource type="Texture2D" uid="uid://yy237ymlekex" path="res://assets/sprites/player/swing1-recovery.png" id="15_bg86m"]
-[ext_resource type="Texture2D" uid="uid://ftoxa01ug1ab" path="res://assets/sprites/player/swing1-windup.png" id="16_1e8ar"]
-[ext_resource type="Texture2D" uid="uid://q0wp7bdju406" path="res://assets/sprites/player/swing2-hit.png" id="17_hoixd"]
-[ext_resource type="Texture2D" uid="uid://bdjo60log2cns" path="res://assets/sprites/player/swing2-recovery.png" id="18_dife3"]
-[ext_resource type="Texture2D" uid="uid://cac1yx6ry5wel" path="res://assets/sprites/player/swing2=windup.png" id="19_s8a6g"]
-[ext_resource type="Texture2D" uid="uid://qacy4s1ot3fi" path="res://assets/sprites/player/swing3-hit.png" id="22_dife3"]
-[ext_resource type="Texture2D" uid="uid://d1eg8le3hw678" path="res://assets/sprites/player/swing3-recover.png" id="23_s8a6g"]
-[ext_resource type="Texture2D" uid="uid://oqh3rthwngpa" path="res://assets/sprites/player/swing3-windup.png" id="24_rqb8a"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_1wiwt"]
-atlas = ExtResource("9_l1lto")
-region = Rect2(15, 176, 513, 404)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ejv2b"]
-atlas = ExtResource("9_l1lto")
-region = Rect2(560, 176, 513, 404)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_l0pfd"]
-atlas = ExtResource("9_l1lto")
-region = Rect2(1105, 176, 513, 404)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_xfdoj"]
-atlas = ExtResource("9_l1lto")
-region = Rect2(1650, 176, 513, 404)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_m3l5i"]
-atlas = ExtResource("10_8cobe")
-region = Rect2(0, 266, 308, 294)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_lqvs8"]
-atlas = ExtResource("10_8cobe")
-region = Rect2(308, 266, 308, 294)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_aikta"]
-atlas = ExtResource("10_8cobe")
-region = Rect2(616, 266, 308, 294)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_wkyw7"]
-atlas = ExtResource("10_8cobe")
-region = Rect2(924, 266, 308, 294)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_rkh0t"]
-atlas = ExtResource("10_8cobe")
-region = Rect2(1232, 266, 308, 294)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_kqg1h"]
-atlas = ExtResource("10_8cobe")
-region = Rect2(1540, 266, 308, 294)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_u1i85"]
-atlas = ExtResource("10_8cobe")
-region = Rect2(1848, 266, 308, 294)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_oo8ha"]
-atlas = ExtResource("11_hoixd")
-region = Rect2(0, 0, 380, 252)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_hidtd"]
-atlas = ExtResource("11_hoixd")
-region = Rect2(380, 0, 380, 252)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_83e38"]
-atlas = ExtResource("11_hoixd")
-region = Rect2(760, 0, 380, 252)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ftjd7"]
-atlas = ExtResource("11_hoixd")
-region = Rect2(1140, 0, 380, 252)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_lod42"]
-atlas = ExtResource("11_hoixd")
-region = Rect2(0, 252, 380, 252)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_5867w"]
-atlas = ExtResource("11_hoixd")
-region = Rect2(380, 252, 380, 252)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_vbr52"]
-atlas = ExtResource("11_hoixd")
-region = Rect2(760, 252, 380, 252)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_fa8f8"]
-atlas = ExtResource("11_hoixd")
-region = Rect2(1140, 252, 380, 252)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_kvmsi"]
-atlas = ExtResource("11_hoixd")
-region = Rect2(0, 504, 380, 252)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_56nso"]
-atlas = ExtResource("11_hoixd")
-region = Rect2(380, 504, 380, 252)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_gwe40"]
-atlas = ExtResource("11_hoixd")
-region = Rect2(760, 504, 380, 252)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_f4m23"]
-atlas = ExtResource("11_hoixd")
-region = Rect2(1140, 504, 380, 252)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_eh60c"]
-atlas = ExtResource("11_hoixd")
-region = Rect2(0, 756, 380, 252)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_gfnfu"]
-atlas = ExtResource("11_hoixd")
-region = Rect2(380, 756, 380, 252)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_e3wu3"]
-atlas = ExtResource("11_hoixd")
-region = Rect2(760, 756, 380, 252)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_rqf1m"]
-atlas = ExtResource("11_hoixd")
-region = Rect2(1140, 756, 380, 252)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_bvdhf"]
-atlas = ExtResource("9_xgnyu")
-region = Rect2(37, 0, 518, 724)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_82od6"]
-atlas = ExtResource("9_xgnyu")
-region = Rect2(576, 0, 518, 724)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_x1wjo"]
-atlas = ExtResource("9_xgnyu")
-region = Rect2(1115, 0, 518, 724)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_l1lto"]
-atlas = ExtResource("9_xgnyu")
-region = Rect2(1654, 0, 518, 724)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_8cobe"]
-atlas = ExtResource("10_1ttq0")
-region = Rect2(9, 217, 337, 316)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_7ojom"]
-atlas = ExtResource("10_1ttq0")
-region = Rect2(371, 217, 337, 316)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_bg86m"]
-atlas = ExtResource("10_1ttq0")
-region = Rect2(733, 217, 337, 316)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_1e8ar"]
-atlas = ExtResource("10_1ttq0")
-region = Rect2(1095, 217, 337, 316)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_hoixd"]
-atlas = ExtResource("10_1ttq0")
-region = Rect2(1457, 217, 337, 316)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_dife3"]
-atlas = ExtResource("10_1ttq0")
-region = Rect2(1819, 217, 337, 316)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_s8a6g"]
-atlas = ExtResource("13_8cobe")
-region = Rect2(52, 42, 413, 278)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_rqb8a"]
-atlas = ExtResource("13_8cobe")
-region = Rect2(564, 42, 413, 278)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_katuo"]
-atlas = ExtResource("13_8cobe")
-region = Rect2(1076, 42, 413, 278)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_qq5kk"]
-atlas = ExtResource("13_8cobe")
-region = Rect2(1588, 42, 413, 278)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_uyw42"]
-atlas = ExtResource("13_8cobe")
-region = Rect2(2100, 42, 413, 278)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_2y4vi"]
-atlas = ExtResource("13_8cobe")
-region = Rect2(2612, 42, 413, 278)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_fp2bg"]
-atlas = ExtResource("13_8cobe")
-region = Rect2(3124, 42, 413, 278)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_8fyny"]
-atlas = ExtResource("13_8cobe")
-region = Rect2(3636, 42, 413, 278)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_bd21r"]
-atlas = ExtResource("13_8cobe")
-region = Rect2(4148, 42, 413, 278)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_wsbxx"]
-atlas = ExtResource("14_bg86m")
-region = Rect2(0, 0, 258, 216)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_0c3iy"]
-atlas = ExtResource("14_bg86m")
-region = Rect2(258, 0, 258, 216)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_4s2jv"]
-atlas = ExtResource("14_bg86m")
-region = Rect2(516, 0, 258, 216)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_nlbjc"]
-atlas = ExtResource("14_bg86m")
-region = Rect2(774, 0, 258, 216)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_5hyq5"]
-atlas = ExtResource("14_bg86m")
-region = Rect2(0, 216, 258, 216)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_h6kxg"]
-atlas = ExtResource("14_bg86m")
-region = Rect2(258, 216, 258, 216)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_5357i"]
-atlas = ExtResource("14_bg86m")
-region = Rect2(516, 216, 258, 216)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_rk8mj"]
-atlas = ExtResource("14_bg86m")
-region = Rect2(774, 216, 258, 216)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_h7b2r"]
-atlas = ExtResource("14_7ojom")
-region = Rect2(44, 0, 709, 724)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_iq005"]
-atlas = ExtResource("14_7ojom")
-region = Rect2(753, 0, 709, 724)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_6jf1p"]
-atlas = ExtResource("14_7ojom")
-region = Rect2(1462, 0, 709, 724)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_0v6a3"]
-atlas = ExtResource("15_bg86m")
-region = Rect2(18, 270, 406, 293)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_1yre4"]
-atlas = ExtResource("15_bg86m")
-region = Rect2(424, 270, 406, 293)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_r7r14"]
-atlas = ExtResource("15_bg86m")
-region = Rect2(830, 270, 406, 293)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_8hdiq"]
-atlas = ExtResource("15_bg86m")
-region = Rect2(1236, 270, 406, 293)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_pwwtm"]
-atlas = ExtResource("15_bg86m")
-region = Rect2(1642, 270, 406, 293)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_bhcjc"]
-atlas = ExtResource("16_1e8ar")
-region = Rect2(9, 216, 432, 376)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_hu5ts"]
-atlas = ExtResource("16_1e8ar")
-region = Rect2(441, 216, 432, 376)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_5hqxv"]
-atlas = ExtResource("16_1e8ar")
-region = Rect2(873, 216, 432, 376)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_5lb35"]
-atlas = ExtResource("16_1e8ar")
-region = Rect2(1305, 216, 432, 376)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_i21lj"]
-atlas = ExtResource("16_1e8ar")
-region = Rect2(1737, 216, 432, 376)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_gkciu"]
-atlas = ExtResource("17_hoixd")
-region = Rect2(0, 220, 682, 356)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_hx7j0"]
-atlas = ExtResource("17_hoixd")
-region = Rect2(682, 220, 682, 356)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_v5afl"]
-atlas = ExtResource("17_hoixd")
-region = Rect2(1364, 220, 682, 356)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_6ov6x"]
-atlas = ExtResource("18_dife3")
-region = Rect2(42, 107, 327, 185)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ylhwp"]
-atlas = ExtResource("18_dife3")
-region = Rect2(369, 107, 327, 185)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_bay7h"]
-atlas = ExtResource("18_dife3")
-region = Rect2(696, 107, 327, 185)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ai7nr"]
-atlas = ExtResource("19_s8a6g")
-region = Rect2(62, 189, 621, 389)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_qu813"]
-atlas = ExtResource("19_s8a6g")
-region = Rect2(683, 189, 621, 389)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_4esve"]
-atlas = ExtResource("19_s8a6g")
-region = Rect2(1304, 189, 621, 389)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_rfijj"]
-atlas = ExtResource("22_dife3")
-region = Rect2(0, 0, 385, 269)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_7gmxc"]
-atlas = ExtResource("22_dife3")
-region = Rect2(385, 0, 385, 269)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_oqp8v"]
-atlas = ExtResource("22_dife3")
-region = Rect2(770, 0, 385, 269)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_r8buj"]
-atlas = ExtResource("22_dife3")
-region = Rect2(1155, 0, 385, 269)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_cck2i"]
-atlas = ExtResource("22_dife3")
-region = Rect2(0, 269, 385, 269)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_d3oee"]
-atlas = ExtResource("22_dife3")
-region = Rect2(385, 269, 385, 269)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_otveo"]
-atlas = ExtResource("22_dife3")
-region = Rect2(770, 269, 385, 269)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_3iuxp"]
-atlas = ExtResource("22_dife3")
-region = Rect2(1155, 269, 385, 269)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_4pwu5"]
-atlas = ExtResource("22_dife3")
-region = Rect2(0, 538, 385, 269)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_f13oq"]
-atlas = ExtResource("22_dife3")
-region = Rect2(385, 538, 385, 269)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_1bgqg"]
-atlas = ExtResource("22_dife3")
-region = Rect2(770, 538, 385, 269)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_43msu"]
-atlas = ExtResource("22_dife3")
-region = Rect2(1155, 538, 385, 269)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_4dih8"]
-atlas = ExtResource("22_dife3")
-region = Rect2(0, 807, 385, 269)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_p8ud7"]
-atlas = ExtResource("22_dife3")
-region = Rect2(385, 807, 385, 269)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_0qf8e"]
-atlas = ExtResource("22_dife3")
-region = Rect2(770, 807, 385, 269)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_yi530"]
-atlas = ExtResource("22_dife3")
-region = Rect2(1155, 807, 385, 269)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_yjp5l"]
-atlas = ExtResource("23_s8a6g")
-region = Rect2(0, 0, 384, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_0b5rw"]
-atlas = ExtResource("23_s8a6g")
-region = Rect2(384, 0, 384, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_djy6m"]
-atlas = ExtResource("23_s8a6g")
-region = Rect2(768, 0, 384, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_sbpyy"]
-atlas = ExtResource("23_s8a6g")
-region = Rect2(1152, 0, 384, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_8twy4"]
-atlas = ExtResource("23_s8a6g")
-region = Rect2(0, 256, 384, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_6nbee"]
-atlas = ExtResource("23_s8a6g")
-region = Rect2(384, 256, 384, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_qdyer"]
-atlas = ExtResource("23_s8a6g")
-region = Rect2(768, 256, 384, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_hltxx"]
-atlas = ExtResource("23_s8a6g")
-region = Rect2(1152, 256, 384, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ojmdp"]
-atlas = ExtResource("23_s8a6g")
-region = Rect2(0, 512, 384, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_gkh63"]
-atlas = ExtResource("23_s8a6g")
-region = Rect2(384, 512, 384, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_87w6m"]
-atlas = ExtResource("23_s8a6g")
-region = Rect2(768, 512, 384, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_mqelm"]
-atlas = ExtResource("23_s8a6g")
-region = Rect2(1152, 512, 384, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_b6hwf"]
-atlas = ExtResource("23_s8a6g")
-region = Rect2(0, 768, 384, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_q3hhq"]
-atlas = ExtResource("23_s8a6g")
-region = Rect2(384, 768, 384, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_oewxw"]
-atlas = ExtResource("23_s8a6g")
-region = Rect2(768, 768, 384, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_eai58"]
-atlas = ExtResource("23_s8a6g")
-region = Rect2(1152, 768, 384, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_o7evk"]
-atlas = ExtResource("24_rqb8a")
-region = Rect2(0, 0, 309, 238)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_rdr5h"]
-atlas = ExtResource("24_rqb8a")
-region = Rect2(309, 0, 309, 238)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_bhnrp"]
-atlas = ExtResource("24_rqb8a")
-region = Rect2(618, 0, 309, 238)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_g1xvy"]
-atlas = ExtResource("24_rqb8a")
-region = Rect2(927, 0, 309, 238)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_c3ag4"]
-atlas = ExtResource("24_rqb8a")
-region = Rect2(0, 238, 309, 238)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_bb55k"]
-atlas = ExtResource("24_rqb8a")
-region = Rect2(309, 238, 309, 238)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_35ldd"]
-atlas = ExtResource("24_rqb8a")
-region = Rect2(618, 238, 309, 238)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_m3blu"]
-atlas = ExtResource("24_rqb8a")
-region = Rect2(927, 238, 309, 238)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_8q648"]
-atlas = ExtResource("24_rqb8a")
-region = Rect2(0, 476, 309, 238)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_txhhp"]
-atlas = ExtResource("24_rqb8a")
-region = Rect2(309, 476, 309, 238)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_2dngn"]
-atlas = ExtResource("24_rqb8a")
-region = Rect2(618, 476, 309, 238)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_f020c"]
-atlas = ExtResource("24_rqb8a")
-region = Rect2(927, 476, 309, 238)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_cmfwx"]
-atlas = ExtResource("24_rqb8a")
-region = Rect2(0, 714, 309, 238)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_fr8ml"]
-atlas = ExtResource("24_rqb8a")
-region = Rect2(309, 714, 309, 238)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_18i5d"]
-atlas = ExtResource("24_rqb8a")
-region = Rect2(618, 714, 309, 238)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_w6a0f"]
-atlas = ExtResource("24_rqb8a")
-region = Rect2(927, 714, 309, 238)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_17fgu"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_1wiwt")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ejv2b")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_l0pfd")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_xfdoj")
-}],
-"loop": 0,
-"name": &"airbone",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_m3l5i")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_lqvs8")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_aikta")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_wkyw7")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_rkh0t")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_kqg1h")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_u1i85")
-}],
-"loop": 0,
-"name": &"death",
-"speed": 1.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_oo8ha")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_hidtd")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_83e38")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ftjd7")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_lod42")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_5867w")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_vbr52")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_fa8f8")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_kvmsi")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_56nso")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_gwe40")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_f4m23")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_eh60c")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_gfnfu")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_e3wu3")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_rqf1m")
-}],
-"loop": 1,
-"name": &"drinking",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_bvdhf")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_82od6")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_x1wjo")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_l1lto")
-}],
-"loop": 0,
-"name": &"hurt",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_8cobe")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_7ojom")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_bg86m")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_1e8ar")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_hoixd")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_dife3")
-}],
-"loop": 1,
-"name": &"idle",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_s8a6g")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_rqb8a")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_katuo")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_qq5kk")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_uyw42")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_2y4vi")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_fp2bg")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_8fyny")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_bd21r")
-}],
-"loop": 1,
-"name": &"roll",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_wsbxx")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_0c3iy")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_4s2jv")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_nlbjc")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_5hyq5")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_h6kxg")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_5357i")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_rk8mj")
-}],
-"loop": 1,
-"name": &"run",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_h7b2r")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_iq005")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_6jf1p")
-}],
-"loop": 0,
-"name": &"swing1-hit",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_0v6a3")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_1yre4")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_r7r14")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_8hdiq")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_pwwtm")
-}],
-"loop": 0,
-"name": &"swing1-recovery",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_bhcjc")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_hu5ts")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_5hqxv")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_5lb35")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_i21lj")
-}],
-"loop": 0,
-"name": &"swing1-windup",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_gkciu")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_hx7j0")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_v5afl")
-}],
-"loop": 0,
-"name": &"swing2-hit",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_6ov6x")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ylhwp")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_bay7h")
-}],
-"loop": 0,
-"name": &"swing2-recovery",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ai7nr")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_qu813")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_4esve")
-}],
-"loop": 0,
-"name": &"swing2_windup",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_rfijj")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_7gmxc")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_oqp8v")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_r8buj")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_cck2i")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_d3oee")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_otveo")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_3iuxp")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_4pwu5")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_f13oq")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_1bgqg")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_43msu")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_4dih8")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_p8ud7")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_0qf8e")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_yi530")
-}],
-"loop": 0,
-"name": &"swing3-hit",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_yjp5l")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_0b5rw")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_djy6m")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_sbpyy")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_8twy4")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_6nbee")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_qdyer")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_hltxx")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ojmdp")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_gkh63")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_87w6m")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_mqelm")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_b6hwf")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_q3hhq")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_oewxw")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_eai58")
-}],
-"loop": 0,
-"name": &"swing3-recovery",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_o7evk")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_rdr5h")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_bhnrp")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_g1xvy")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_c3ag4")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_bb55k")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_35ldd")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_m3blu")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_8q648")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_txhhp")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_2dngn")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_f020c")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_cmfwx")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_fr8ml")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_18i5d")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_w6a0f")
-}],
-"loop": 0,
-"name": &"swing3-windup",
-"speed": 5.0
-}]
+[ext_resource type="Script" uid="uid://uwdastwglrbb" path="res://game/scripts/player/player_hitbox.gd" id="8_mhb01"]
+[ext_resource type="SpriteFrames" uid="uid://dsyu2e8b5tf7n" path="res://game/resources/player_frames.tres" id="99_pframes"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body1"]
 size = Vector2(48, 80)
@@ -985,340 +19,353 @@ size = Vector2(44, 76)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mhit1"]
 size = Vector2(70, 60)
 
-[node name="Player" type="CharacterBody2D" groups=["player"]]
+[node name="Player" type="CharacterBody2D" unique_id=1210619374 groups=["player"]]
 collision_layer = 2
 collision_mask = 5
 floor_snap_length = 4.0
 script = ExtResource("1_plr01")
 STATS = ExtResource("2_s5p3y")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
-scale = Vector2(0.26, 0.26)
-sprite_frames = SubResource("SpriteFrames_17fgu")
-animation = &"idle"
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=667662536]
+position = Vector2(1.4999992, -0.13503432)
+scale = Vector2(0.18311687, 0.21526417)
+sprite_frames = ExtResource("99_pframes")
+animation = &"swing2-recovery"
 autoplay = "idle"
+offset = Vector2(0, -73.7)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1885850443]
 shape = SubResource("RectangleShape2D_body1")
 
-[node name="Hurtbox" type="Area2D" parent="."]
+[node name="Hurtbox" type="Area2D" parent="." unique_id=410003193]
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1315797916]
 shape = SubResource("RectangleShape2D_hurt1")
-debug_color = Color(0, 0.6, 0.7, 0.42)
 
-[node name="MeleeHitbox" type="Area2D" parent="."]
+[node name="MeleeHitbox" type="Area2D" parent="." unique_id=70086424]
 collision_layer = 0
 collision_mask = 4
 monitoring = false
 script = ExtResource("8_mhb01")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="MeleeHitbox"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MeleeHitbox" unique_id=1856054332]
 position = Vector2(60, 0)
 shape = SubResource("RectangleShape2D_mhit1")
 debug_color = Color(0.9, 0.1, 0.1, 0.42)
 
-[node name="StateChart" type="Node" parent="."]
+[node name="StateChart" type="Node" parent="." unique_id=1774974105]
 script = ExtResource("3_sch01")
 metadata/_custom_type_script = "uid://couw105c3bde4"
 
-[node name="Root" type="Node" parent="StateChart"]
+[node name="Root" type="Node" parent="StateChart" unique_id=59341633]
 script = ExtResource("4_cmp01")
 initial_state = NodePath("Grounded")
 
-[node name="Go Dead" type="Node" parent="StateChart/Root"]
+[node name="Go Dead" type="Node" parent="StateChart/Root" unique_id=722757282]
 script = ExtResource("6_trn01")
 to = NodePath("../Dead")
 event = &"died"
+delay_in_seconds = "0.0"
 
-[node name="Go Hurt" type="Node" parent="StateChart/Root"]
+[node name="Go Hurt" type="Node" parent="StateChart/Root" unique_id=351742229]
 script = ExtResource("6_trn01")
 to = NodePath("../Hurt")
 event = &"hurt"
+delay_in_seconds = "0.0"
 
-[node name="Grounded" type="Node" parent="StateChart/Root"]
+[node name="Grounded" type="Node" parent="StateChart/Root" unique_id=1999952645]
 script = ExtResource("4_cmp01")
 initial_state = NodePath("Idle")
 
-[node name="Go Airborne" type="Node" parent="StateChart/Root/Grounded"]
+[node name="Go Airborne" type="Node" parent="StateChart/Root/Grounded" unique_id=1168547197]
 script = ExtResource("6_trn01")
 to = NodePath("../../Airborne")
 event = &"airborne"
+delay_in_seconds = "0.0"
 
-[node name="Go Roll" type="Node" parent="StateChart/Root/Grounded"]
+[node name="Go Roll" type="Node" parent="StateChart/Root/Grounded" unique_id=1538536704]
 script = ExtResource("6_trn01")
 to = NodePath("../Roll")
 event = &"roll"
+delay_in_seconds = "0.0"
 
-[node name="Go Attack" type="Node" parent="StateChart/Root/Grounded"]
+[node name="Go Attack" type="Node" parent="StateChart/Root/Grounded" unique_id=598486700]
 script = ExtResource("6_trn01")
 to = NodePath("../Attack")
 event = &"attack"
+delay_in_seconds = "0.0"
 
-[node name="Go Heal" type="Node" parent="StateChart/Root/Grounded"]
+[node name="Go Heal" type="Node" parent="StateChart/Root/Grounded" unique_id=128035599]
 script = ExtResource("6_trn01")
 to = NodePath("../Heal")
 event = &"heal"
+delay_in_seconds = "0.0"
 
-[node name="Idle" type="Node" parent="StateChart/Root/Grounded"]
+[node name="Idle" type="Node" parent="StateChart/Root/Grounded" unique_id=1175926543]
 script = ExtResource("5_atm01")
 
-[node name="Go Run" type="Node" parent="StateChart/Root/Grounded/Idle"]
+[node name="Go Run" type="Node" parent="StateChart/Root/Grounded/Idle" unique_id=498040080]
 script = ExtResource("6_trn01")
 to = NodePath("../../Run")
 event = &"move"
+delay_in_seconds = "0.0"
 
-[node name="Run" type="Node" parent="StateChart/Root/Grounded"]
+[node name="Run" type="Node" parent="StateChart/Root/Grounded" unique_id=904953664]
 script = ExtResource("5_atm01")
 
-[node name="Go Idle" type="Node" parent="StateChart/Root/Grounded/Run"]
+[node name="Go Idle" type="Node" parent="StateChart/Root/Grounded/Run" unique_id=94351006]
 script = ExtResource("6_trn01")
 to = NodePath("../../Idle")
 event = &"stop"
+delay_in_seconds = "0.0"
 
-[node name="Roll" type="Node" parent="StateChart/Root/Grounded"]
+[node name="Roll" type="Node" parent="StateChart/Root/Grounded" unique_id=711078101]
 script = ExtResource("4_cmp01")
 initial_state = NodePath("Invulnerable")
 
-[node name="Invulnerable" type="Node" parent="StateChart/Root/Grounded/Roll"]
+[node name="Invulnerable" type="Node" parent="StateChart/Root/Grounded/Roll" unique_id=450129696]
 script = ExtResource("5_atm01")
 
-[node name="Go Recovery" type="Node" parent="StateChart/Root/Grounded/Roll/Invulnerable"]
+[node name="Go Recovery" type="Node" parent="StateChart/Root/Grounded/Roll/Invulnerable" unique_id=1445344961]
 script = ExtResource("6_trn01")
 to = NodePath("../../Recovery")
 delay_in_seconds = "roll_iframe_duration"
 
-[node name="Recovery" type="Node" parent="StateChart/Root/Grounded/Roll"]
+[node name="Recovery" type="Node" parent="StateChart/Root/Grounded/Roll" unique_id=1257097732]
 script = ExtResource("5_atm01")
 
-[node name="Go Emerge" type="Node" parent="StateChart/Root/Grounded/Roll/Recovery"]
+[node name="Go Emerge" type="Node" parent="StateChart/Root/Grounded/Roll/Recovery" unique_id=1223577606]
 script = ExtResource("6_trn01")
 to = NodePath("../../Emerge")
 delay_in_seconds = "roll_recovery_duration"
 
-[node name="Emerge" type="Node" parent="StateChart/Root/Grounded/Roll"]
+[node name="Emerge" type="Node" parent="StateChart/Root/Grounded/Roll" unique_id=736048648]
 script = ExtResource("5_atm01")
 
-[node name="Go Idle" type="Node" parent="StateChart/Root/Grounded/Roll/Emerge"]
+[node name="Go Idle" type="Node" parent="StateChart/Root/Grounded/Roll/Emerge" unique_id=1021386384]
 script = ExtResource("6_trn01")
 to = NodePath("../../../Idle")
 event = &"roll_clear"
+delay_in_seconds = "0.0"
 
-[node name="Go Idle Timeout" type="Node" parent="StateChart/Root/Grounded/Roll/Emerge"]
+[node name="Go Idle Timeout" type="Node" parent="StateChart/Root/Grounded/Roll/Emerge" unique_id=195691196]
 script = ExtResource("6_trn01")
 to = NodePath("../../../Idle")
 delay_in_seconds = "roll_extension_max"
 
-[node name="Heal" type="Node" parent="StateChart/Root/Grounded"]
+[node name="Heal" type="Node" parent="StateChart/Root/Grounded" unique_id=146415331]
 script = ExtResource("4_cmp01")
 initial_state = NodePath("Drinking")
 
-[node name="Drinking" type="Node" parent="StateChart/Root/Grounded/Heal"]
+[node name="Drinking" type="Node" parent="StateChart/Root/Grounded/Heal" unique_id=1659893200]
 script = ExtResource("5_atm01")
 
-[node name="Go Recovery" type="Node" parent="StateChart/Root/Grounded/Heal/Drinking"]
+[node name="Go Recovery" type="Node" parent="StateChart/Root/Grounded/Heal/Drinking" unique_id=683503467]
 script = ExtResource("6_trn01")
 to = NodePath("../../Recovery")
 delay_in_seconds = "heal_delay"
 
-[node name="Recovery" type="Node" parent="StateChart/Root/Grounded/Heal"]
+[node name="Recovery" type="Node" parent="StateChart/Root/Grounded/Heal" unique_id=1849502280]
 script = ExtResource("5_atm01")
 
-[node name="Go Idle" type="Node" parent="StateChart/Root/Grounded/Heal/Recovery"]
+[node name="Go Idle" type="Node" parent="StateChart/Root/Grounded/Heal/Recovery" unique_id=2056824411]
 script = ExtResource("6_trn01")
 to = NodePath("../../../Idle")
 delay_in_seconds = "heal_recovery_duration"
 
-[node name="Attack" type="Node" parent="StateChart/Root/Grounded"]
+[node name="Attack" type="Node" parent="StateChart/Root/Grounded" unique_id=1240171451]
 script = ExtResource("4_cmp01")
 initial_state = NodePath("Swing1")
 
-[node name="Swing1" type="Node" parent="StateChart/Root/Grounded/Attack"]
+[node name="Swing1" type="Node" parent="StateChart/Root/Grounded/Attack" unique_id=2036186261]
 script = ExtResource("4_cmp01")
 initial_state = NodePath("Windup")
 
-[node name="Windup" type="Node" parent="StateChart/Root/Grounded/Attack/Swing1"]
+[node name="Windup" type="Node" parent="StateChart/Root/Grounded/Attack/Swing1" unique_id=2117572398]
 script = ExtResource("7_atk01")
 
-[node name="Go Hit" type="Node" parent="StateChart/Root/Grounded/Attack/Swing1/Windup"]
+[node name="Go Hit" type="Node" parent="StateChart/Root/Grounded/Attack/Swing1/Windup" unique_id=2067168571]
 script = ExtResource("6_trn01")
 to = NodePath("../../Hit")
 delay_in_seconds = "swing1_windup"
 
-[node name="Hit" type="Node" parent="StateChart/Root/Grounded/Attack/Swing1"]
+[node name="Hit" type="Node" parent="StateChart/Root/Grounded/Attack/Swing1" unique_id=1593520725]
 script = ExtResource("7_atk01")
 HITBOX_ACTIVE = true
 
-[node name="Go Recovery" type="Node" parent="StateChart/Root/Grounded/Attack/Swing1/Hit"]
+[node name="Go Recovery" type="Node" parent="StateChart/Root/Grounded/Attack/Swing1/Hit" unique_id=298336499]
 script = ExtResource("6_trn01")
 to = NodePath("../../Recovery")
 delay_in_seconds = "swing1_hit"
 
-[node name="Recovery" type="Node" parent="StateChart/Root/Grounded/Attack/Swing1"]
+[node name="Recovery" type="Node" parent="StateChart/Root/Grounded/Attack/Swing1" unique_id=967782038]
 script = ExtResource("7_atk01")
 
-[node name="Go Swing2" type="Node" parent="StateChart/Root/Grounded/Attack/Swing1/Recovery"]
+[node name="Go Swing2" type="Node" parent="StateChart/Root/Grounded/Attack/Swing1/Recovery" unique_id=660073984]
 script = ExtResource("6_trn01")
 to = NodePath("../../../Swing2")
 event = &"swing_2"
+delay_in_seconds = "0.0"
 
-[node name="Go Idle" type="Node" parent="StateChart/Root/Grounded/Attack/Swing1/Recovery"]
+[node name="Go Idle" type="Node" parent="StateChart/Root/Grounded/Attack/Swing1/Recovery" unique_id=106194760]
 script = ExtResource("6_trn01")
 to = NodePath("../../../../Idle")
 delay_in_seconds = "swing1_recovery"
 
-[node name="Swing2" type="Node" parent="StateChart/Root/Grounded/Attack"]
+[node name="Swing2" type="Node" parent="StateChart/Root/Grounded/Attack" unique_id=2087698045]
 script = ExtResource("4_cmp01")
 initial_state = NodePath("Windup")
 
-[node name="Windup" type="Node" parent="StateChart/Root/Grounded/Attack/Swing2"]
+[node name="Windup" type="Node" parent="StateChart/Root/Grounded/Attack/Swing2" unique_id=2134478714]
 script = ExtResource("7_atk01")
 
-[node name="Go Hit" type="Node" parent="StateChart/Root/Grounded/Attack/Swing2/Windup"]
+[node name="Go Hit" type="Node" parent="StateChart/Root/Grounded/Attack/Swing2/Windup" unique_id=976023399]
 script = ExtResource("6_trn01")
 to = NodePath("../../Hit")
 delay_in_seconds = "swing2_windup"
 
-[node name="Hit" type="Node" parent="StateChart/Root/Grounded/Attack/Swing2"]
+[node name="Hit" type="Node" parent="StateChart/Root/Grounded/Attack/Swing2" unique_id=332988834]
 script = ExtResource("7_atk01")
 HITBOX_ACTIVE = true
 
-[node name="Go Recovery" type="Node" parent="StateChart/Root/Grounded/Attack/Swing2/Hit"]
+[node name="Go Recovery" type="Node" parent="StateChart/Root/Grounded/Attack/Swing2/Hit" unique_id=59994406]
 script = ExtResource("6_trn01")
 to = NodePath("../../Recovery")
 delay_in_seconds = "swing2_hit"
 
-[node name="Recovery" type="Node" parent="StateChart/Root/Grounded/Attack/Swing2"]
+[node name="Recovery" type="Node" parent="StateChart/Root/Grounded/Attack/Swing2" unique_id=1043048890]
 script = ExtResource("7_atk01")
 
-[node name="Go Swing3" type="Node" parent="StateChart/Root/Grounded/Attack/Swing2/Recovery"]
+[node name="Go Swing3" type="Node" parent="StateChart/Root/Grounded/Attack/Swing2/Recovery" unique_id=293388151]
 script = ExtResource("6_trn01")
 to = NodePath("../../../Swing3")
 event = &"swing_3"
+delay_in_seconds = "0.0"
 
-[node name="Go Idle" type="Node" parent="StateChart/Root/Grounded/Attack/Swing2/Recovery"]
+[node name="Go Idle" type="Node" parent="StateChart/Root/Grounded/Attack/Swing2/Recovery" unique_id=281028449]
 script = ExtResource("6_trn01")
 to = NodePath("../../../../Idle")
 delay_in_seconds = "swing2_recovery"
 
-[node name="Swing3" type="Node" parent="StateChart/Root/Grounded/Attack"]
+[node name="Swing3" type="Node" parent="StateChart/Root/Grounded/Attack" unique_id=1905734203]
 script = ExtResource("4_cmp01")
 initial_state = NodePath("Windup")
 
-[node name="Windup" type="Node" parent="StateChart/Root/Grounded/Attack/Swing3"]
+[node name="Windup" type="Node" parent="StateChart/Root/Grounded/Attack/Swing3" unique_id=1877401671]
 script = ExtResource("7_atk01")
 
-[node name="Go Hit" type="Node" parent="StateChart/Root/Grounded/Attack/Swing3/Windup"]
+[node name="Go Hit" type="Node" parent="StateChart/Root/Grounded/Attack/Swing3/Windup" unique_id=1633621482]
 script = ExtResource("6_trn01")
 to = NodePath("../../Hit")
 delay_in_seconds = "swing3_windup"
 
-[node name="Hit" type="Node" parent="StateChart/Root/Grounded/Attack/Swing3"]
+[node name="Hit" type="Node" parent="StateChart/Root/Grounded/Attack/Swing3" unique_id=900513073]
 script = ExtResource("7_atk01")
 HITBOX_ACTIVE = true
 
-[node name="Go Recovery" type="Node" parent="StateChart/Root/Grounded/Attack/Swing3/Hit"]
+[node name="Go Recovery" type="Node" parent="StateChart/Root/Grounded/Attack/Swing3/Hit" unique_id=1852942754]
 script = ExtResource("6_trn01")
 to = NodePath("../../Recovery")
 delay_in_seconds = "swing3_hit"
 
-[node name="Recovery" type="Node" parent="StateChart/Root/Grounded/Attack/Swing3"]
+[node name="Recovery" type="Node" parent="StateChart/Root/Grounded/Attack/Swing3" unique_id=614065882]
 script = ExtResource("7_atk01")
 
-[node name="Go Idle" type="Node" parent="StateChart/Root/Grounded/Attack/Swing3/Recovery"]
+[node name="Go Idle" type="Node" parent="StateChart/Root/Grounded/Attack/Swing3/Recovery" unique_id=1156868579]
 script = ExtResource("6_trn01")
 to = NodePath("../../../../Idle")
 delay_in_seconds = "swing3_recovery"
 
-[node name="Airborne" type="Node" parent="StateChart/Root"]
+[node name="Airborne" type="Node" parent="StateChart/Root" unique_id=1848842022]
 script = ExtResource("5_atm01")
 
-[node name="Go Grounded" type="Node" parent="StateChart/Root/Airborne"]
+[node name="Go Grounded" type="Node" parent="StateChart/Root/Airborne" unique_id=751341564]
 script = ExtResource("6_trn01")
 to = NodePath("../../Grounded")
 event = &"landed"
+delay_in_seconds = "0.0"
 
-[node name="Hurt" type="Node" parent="StateChart/Root"]
+[node name="Hurt" type="Node" parent="StateChart/Root" unique_id=1319060162]
 script = ExtResource("4_cmp01")
 initial_state = NodePath("Stagger")
 
-[node name="Stagger" type="Node" parent="StateChart/Root/Hurt"]
+[node name="Stagger" type="Node" parent="StateChart/Root/Hurt" unique_id=1045833302]
 script = ExtResource("5_atm01")
 
-[node name="Go Invulnerable" type="Node" parent="StateChart/Root/Hurt/Stagger"]
+[node name="Go Invulnerable" type="Node" parent="StateChart/Root/Hurt/Stagger" unique_id=1241145531]
 script = ExtResource("6_trn01")
 to = NodePath("../../Invulnerable")
 delay_in_seconds = "hurt_duration"
 
-[node name="Invulnerable" type="Node" parent="StateChart/Root/Hurt"]
+[node name="Invulnerable" type="Node" parent="StateChart/Root/Hurt" unique_id=1810219220]
 script = ExtResource("5_atm01")
 
-[node name="Go Grounded" type="Node" parent="StateChart/Root/Hurt/Invulnerable"]
+[node name="Go Grounded" type="Node" parent="StateChart/Root/Hurt/Invulnerable" unique_id=1443271979]
 script = ExtResource("6_trn01")
 to = NodePath("../../../Grounded")
 delay_in_seconds = "hurt_iframe_duration"
 
-[node name="Dead" type="Node" parent="StateChart/Root"]
+[node name="Dead" type="Node" parent="StateChart/Root" unique_id=1485809248]
 script = ExtResource("5_atm01")
 
 [connection signal="area_entered" from="MeleeHitbox" to="MeleeHitbox" method="_on_area_entered"]
+[connection signal="body_entered" from="MeleeHitbox" to="MeleeHitbox" method="_on_body_entered"]
+[connection signal="state_entered" from="StateChart/Root/Grounded/Idle" to="." method="_on_animation_state_entered" binds= [&"idle"]]
 [connection signal="state_physics_processing" from="StateChart/Root/Grounded/Idle" to="." method="_on_idle_state_physics_processing"]
+[connection signal="state_entered" from="StateChart/Root/Grounded/Run" to="." method="_on_animation_state_entered" binds= [&"run"]]
 [connection signal="state_physics_processing" from="StateChart/Root/Grounded/Run" to="." method="_on_run_state_physics_processing"]
 [connection signal="state_entered" from="StateChart/Root/Grounded/Roll" to="." method="_on_roll_state_entered"]
+[connection signal="state_entered" from="StateChart/Root/Grounded/Roll" to="." method="_on_animation_state_entered" binds= [&"roll"]]
+[connection signal="state_exited" from="StateChart/Root/Grounded/Roll" to="." method="_on_roll_state_exited"]
 [connection signal="state_entered" from="StateChart/Root/Grounded/Roll/Invulnerable" to="." method="_on_invulnerable_state_entered"]
 [connection signal="state_exited" from="StateChart/Root/Grounded/Roll/Invulnerable" to="." method="_on_invulnerable_state_exited"]
+[connection signal="state_physics_processing" from="StateChart/Root/Grounded/Roll/Emerge" to="." method="_on_roll_emerge_state_physics_processing"]
+[connection signal="state_entered" from="StateChart/Root/Grounded/Heal" to="." method="_on_heal_state_entered"]
+[connection signal="state_entered" from="StateChart/Root/Grounded/Heal" to="." method="_on_animation_state_entered" binds= [&"drinking"]]
+[connection signal="state_physics_processing" from="StateChart/Root/Grounded/Heal/Drinking" to="." method="_on_heal_state_physics_processing"]
+[connection signal="state_entered" from="StateChart/Root/Grounded/Heal/Recovery" to="." method="_on_heal_recovery_state_entered"]
+[connection signal="state_physics_processing" from="StateChart/Root/Grounded/Heal/Recovery" to="." method="_on_heal_state_physics_processing"]
 [connection signal="state_entered" from="StateChart/Root/Grounded/Attack/Swing1" to="." method="_on_swing_1_state_entered"]
 [connection signal="state_entered" from="StateChart/Root/Grounded/Attack/Swing1/Windup" to="StateChart/Root/Grounded/Attack/Swing1/Windup" method="_on_state_entered"]
+[connection signal="state_entered" from="StateChart/Root/Grounded/Attack/Swing1/Windup" to="." method="_on_animation_state_entered" binds= [&"swing1-windup"]]
 [connection signal="state_exited" from="StateChart/Root/Grounded/Attack/Swing1/Windup" to="StateChart/Root/Grounded/Attack/Swing1/Windup" method="_on_state_exited"]
 [connection signal="state_entered" from="StateChart/Root/Grounded/Attack/Swing1/Hit" to="StateChart/Root/Grounded/Attack/Swing1/Hit" method="_on_state_entered"]
+[connection signal="state_entered" from="StateChart/Root/Grounded/Attack/Swing1/Hit" to="." method="_on_animation_state_entered" binds= [&"swing1-hit"]]
 [connection signal="state_exited" from="StateChart/Root/Grounded/Attack/Swing1/Hit" to="StateChart/Root/Grounded/Attack/Swing1/Hit" method="_on_state_exited"]
 [connection signal="state_entered" from="StateChart/Root/Grounded/Attack/Swing1/Recovery" to="StateChart/Root/Grounded/Attack/Swing1/Recovery" method="_on_state_entered"]
+[connection signal="state_entered" from="StateChart/Root/Grounded/Attack/Swing1/Recovery" to="." method="_on_animation_state_entered" binds= [&"swing1-recovery"]]
 [connection signal="state_exited" from="StateChart/Root/Grounded/Attack/Swing1/Recovery" to="StateChart/Root/Grounded/Attack/Swing1/Recovery" method="_on_state_exited"]
 [connection signal="state_physics_processing" from="StateChart/Root/Grounded/Attack/Swing1/Recovery" to="." method="_on_swing_1_recovery_state_physics_processing"]
 [connection signal="state_entered" from="StateChart/Root/Grounded/Attack/Swing2" to="." method="_on_swing_2_state_entered"]
 [connection signal="state_entered" from="StateChart/Root/Grounded/Attack/Swing2/Windup" to="StateChart/Root/Grounded/Attack/Swing2/Windup" method="_on_state_entered"]
+[connection signal="state_entered" from="StateChart/Root/Grounded/Attack/Swing2/Windup" to="." method="_on_animation_state_entered" binds= [&"swing2_windup"]]
 [connection signal="state_exited" from="StateChart/Root/Grounded/Attack/Swing2/Windup" to="StateChart/Root/Grounded/Attack/Swing2/Windup" method="_on_state_exited"]
 [connection signal="state_entered" from="StateChart/Root/Grounded/Attack/Swing2/Hit" to="StateChart/Root/Grounded/Attack/Swing2/Hit" method="_on_state_entered"]
+[connection signal="state_entered" from="StateChart/Root/Grounded/Attack/Swing2/Hit" to="." method="_on_animation_state_entered" binds= [&"swing2-hit"]]
 [connection signal="state_exited" from="StateChart/Root/Grounded/Attack/Swing2/Hit" to="StateChart/Root/Grounded/Attack/Swing2/Hit" method="_on_state_exited"]
 [connection signal="state_entered" from="StateChart/Root/Grounded/Attack/Swing2/Recovery" to="StateChart/Root/Grounded/Attack/Swing2/Recovery" method="_on_state_entered"]
+[connection signal="state_entered" from="StateChart/Root/Grounded/Attack/Swing2/Recovery" to="." method="_on_animation_state_entered" binds= [&"swing2-recovery"]]
 [connection signal="state_exited" from="StateChart/Root/Grounded/Attack/Swing2/Recovery" to="StateChart/Root/Grounded/Attack/Swing2/Recovery" method="_on_state_exited"]
-[connection signal="state_physics_processing" from="StateChart/Root/Airborne" to="." method="_on_airborne_state_physics_processing"]
-[connection signal="state_entered" from="StateChart/Root/Dead" to="." method="_on_dead_state_entered"]
+[connection signal="state_physics_processing" from="StateChart/Root/Grounded/Attack/Swing2/Recovery" to="." method="_on_swing_2_recovery_state_physics_processing"]
 [connection signal="state_entered" from="StateChart/Root/Grounded/Attack/Swing3" to="." method="_on_swing_3_state_entered"]
 [connection signal="state_entered" from="StateChart/Root/Grounded/Attack/Swing3/Windup" to="StateChart/Root/Grounded/Attack/Swing3/Windup" method="_on_state_entered"]
+[connection signal="state_entered" from="StateChart/Root/Grounded/Attack/Swing3/Windup" to="." method="_on_animation_state_entered" binds= [&"swing3-windup"]]
 [connection signal="state_exited" from="StateChart/Root/Grounded/Attack/Swing3/Windup" to="StateChart/Root/Grounded/Attack/Swing3/Windup" method="_on_state_exited"]
 [connection signal="state_entered" from="StateChart/Root/Grounded/Attack/Swing3/Hit" to="StateChart/Root/Grounded/Attack/Swing3/Hit" method="_on_state_entered"]
+[connection signal="state_entered" from="StateChart/Root/Grounded/Attack/Swing3/Hit" to="." method="_on_animation_state_entered" binds= [&"swing3-hit"]]
 [connection signal="state_exited" from="StateChart/Root/Grounded/Attack/Swing3/Hit" to="StateChart/Root/Grounded/Attack/Swing3/Hit" method="_on_state_exited"]
 [connection signal="state_entered" from="StateChart/Root/Grounded/Attack/Swing3/Recovery" to="StateChart/Root/Grounded/Attack/Swing3/Recovery" method="_on_state_entered"]
+[connection signal="state_entered" from="StateChart/Root/Grounded/Attack/Swing3/Recovery" to="." method="_on_animation_state_entered" binds= [&"swing3-recovery"]]
 [connection signal="state_exited" from="StateChart/Root/Grounded/Attack/Swing3/Recovery" to="StateChart/Root/Grounded/Attack/Swing3/Recovery" method="_on_state_exited"]
-[connection signal="state_physics_processing" from="StateChart/Root/Grounded/Attack/Swing2/Recovery" to="." method="_on_swing_2_recovery_state_physics_processing"]
-[connection signal="state_entered" from="StateChart/Root/Grounded/Heal" to="." method="_on_heal_state_entered"]
-[connection signal="state_physics_processing" from="StateChart/Root/Grounded/Heal/Drinking" to="." method="_on_heal_state_physics_processing"]
-[connection signal="state_entered" from="StateChart/Root/Grounded/Heal/Recovery" to="." method="_on_heal_recovery_state_entered"]
-[connection signal="state_physics_processing" from="StateChart/Root/Grounded/Heal/Recovery" to="." method="_on_heal_state_physics_processing"]
-[connection signal="state_exited" from="StateChart/Root/Grounded/Roll" to="." method="_on_roll_state_exited"]
+[connection signal="state_entered" from="StateChart/Root/Airborne" to="." method="_on_animation_state_entered" binds= [&"airbone"]]
+[connection signal="state_physics_processing" from="StateChart/Root/Airborne" to="." method="_on_airborne_state_physics_processing"]
 [connection signal="state_entered" from="StateChart/Root/Hurt" to="." method="_on_hurt_state_entered"]
+[connection signal="state_entered" from="StateChart/Root/Hurt" to="." method="_on_animation_state_entered" binds= [&"hurt"]]
 [connection signal="state_physics_processing" from="StateChart/Root/Hurt/Stagger" to="." method="_on_hurt_state_physics_processing"]
 [connection signal="state_entered" from="StateChart/Root/Hurt/Invulnerable" to="." method="_on_invulnerable_state_entered"]
 [connection signal="state_exited" from="StateChart/Root/Hurt/Invulnerable" to="." method="_on_invulnerable_state_exited"]
-[connection signal="body_entered" from="MeleeHitbox" to="MeleeHitbox" method="_on_body_entered"]
-[connection signal="state_physics_processing" from="StateChart/Root/Grounded/Roll/Emerge" to="." method="_on_roll_emerge_state_physics_processing"]
-[connection signal="state_entered" from="StateChart/Root/Grounded/Idle" to="." method="_on_animation_state_entered" binds= [&"idle"]]
-[connection signal="state_entered" from="StateChart/Root/Grounded/Run" to="." method="_on_animation_state_entered" binds= [&"run"]]
-[connection signal="state_entered" from="StateChart/Root/Airborne" to="." method="_on_animation_state_entered" binds= [&"airbone"]]
-[connection signal="state_entered" from="StateChart/Root/Grounded/Roll" to="." method="_on_animation_state_entered" binds= [&"roll"]]
-[connection signal="state_entered" from="StateChart/Root/Grounded/Heal" to="." method="_on_animation_state_entered" binds= [&"drinking"]]
-[connection signal="state_entered" from="StateChart/Root/Hurt" to="." method="_on_animation_state_entered" binds= [&"hurt"]]
+[connection signal="state_entered" from="StateChart/Root/Dead" to="." method="_on_dead_state_entered"]
 [connection signal="state_entered" from="StateChart/Root/Dead" to="." method="_on_animation_state_entered" binds= [&"death"]]
-[connection signal="state_entered" from="StateChart/Root/Grounded/Attack/Swing1/Windup" to="." method="_on_animation_state_entered" binds= [&"swing1-windup"]]
-[connection signal="state_entered" from="StateChart/Root/Grounded/Attack/Swing1/Hit" to="." method="_on_animation_state_entered" binds= [&"swing1-hit"]]
-[connection signal="state_entered" from="StateChart/Root/Grounded/Attack/Swing1/Recovery" to="." method="_on_animation_state_entered" binds= [&"swing1-recovery"]]
-[connection signal="state_entered" from="StateChart/Root/Grounded/Attack/Swing2/Windup" to="." method="_on_animation_state_entered" binds= [&"swing2_windup"]]
-[connection signal="state_entered" from="StateChart/Root/Grounded/Attack/Swing2/Hit" to="." method="_on_animation_state_entered" binds= [&"swing2-hit"]]
-[connection signal="state_entered" from="StateChart/Root/Grounded/Attack/Swing2/Recovery" to="." method="_on_animation_state_entered" binds= [&"swing2-recovery"]]
-[connection signal="state_entered" from="StateChart/Root/Grounded/Attack/Swing3/Windup" to="." method="_on_animation_state_entered" binds= [&"swing3-windup"]]
-[connection signal="state_entered" from="StateChart/Root/Grounded/Attack/Swing3/Hit" to="." method="_on_animation_state_entered" binds= [&"swing3-hit"]]
-[connection signal="state_entered" from="StateChart/Root/Grounded/Attack/Swing3/Recovery" to="." method="_on_animation_state_entered" binds= [&"swing3-recovery"]]

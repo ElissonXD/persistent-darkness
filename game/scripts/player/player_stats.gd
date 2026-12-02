@@ -47,15 +47,15 @@ const MIN_STAT : Dictionary = {
 const ON_HIT_EFFECTS : Array[StringName] = [&"BURN_BUILDUP", &"PARALYSIS_BUILDUP", &"FROSTBITE_BUILDUP"]
 
 @export_category('Vida')
-@export var MAX_HEALTH : float = 10000.0
+@export var MAX_HEALTH : float = 150.0
 
 @export_category('Estamina')
-@export var MAX_STAMINA : float = 100.0
+@export var MAX_STAMINA : float = 175.0
 @export var STAMINA_REGEN : float = 30.0
 @export var STAMINA_REGEN_DELAY : float = 0.8
 
 @export_category('Força')
-@export var STRENGTH : float = 10.0
+@export var STRENGTH : float = 20.0
 @export var STRENGTH_DAMAGE_SCALE : float = 0.02
 
 @export_category('Movimento')
@@ -65,7 +65,7 @@ const ON_HIT_EFFECTS : Array[StringName] = [&"BURN_BUILDUP", &"PARALYSIS_BUILDUP
 @export_category('Rolagem')
 @export var ROLL_SPEED : float = 600.0
 @export var ROLL_DURATION : float = 0.4
-@export var ROLL_IFRAME_DURATION : float = 0.25
+@export var ROLL_IFRAME_DURATION : float = 0.30
 @export var ROLL_STAMINA_COST : float = 25.0
 ## Tempo máximo extra da rolagem enquanto o player ainda está dentro de um inimigo (evita ficar preso)
 @export var ROLL_MAX_EXTENSION : float = 1.0
@@ -74,26 +74,26 @@ const ON_HIT_EFFECTS : Array[StringName] = [&"BURN_BUILDUP", &"PARALYSIS_BUILDUP
 
 # TODO: valores provisórios, o grupo ainda não definiu
 @export_category('Cura')
-@export var HEAL_AMOUNT : float = 40.0
-@export var HEAL_DELAY : float = 0.8
+@export var HEAL_AMOUNT : float = 30.0
+@export var HEAL_DELAY : float = 1.2
 @export var HEAL_RECOVERY_DURATION : float = 0.5
-@export var HEAL_MOVE_SPEED_MULT : float = 0.3
+@export var HEAL_MOVE_SPEED_MULT : float = 0.2
 
 # TODO: valores provisórios, o grupo ainda não definiu
 @export_category('Ataque')
 @export var SWING_STAMINA_COST : float = 20.0
-@export var SWING_1_DAMAGE : float = 20.0
-@export var SWING_2_DAMAGE : float = 30.0
-@export var SWING_3_DAMAGE : float = 45.0
+@export var SWING_1_DAMAGE : float = 15.0
+@export var SWING_2_DAMAGE : float = 20.0
+@export var SWING_3_DAMAGE : float = 30.0
 ## Stagger de cada golpe: desconta da postura do boss (POSTURE no boss.gd)
-@export var SWING_1_STAGGER : float = 15.0
-@export var SWING_2_STAGGER : float = 20.0
-@export var SWING_3_STAGGER : float = 40.0
+@export var SWING_1_STAGGER : float = 5.0
+@export var SWING_2_STAGGER : float = 10.0
+@export var SWING_3_STAGGER : float = 20.0
 
 # TODO: valores provisórios, o grupo ainda não definiu
 @export_category('Dano recebido')
 ## Tempo cambaleando depois de levar um golpe (sem controle)
-@export var HURT_DURATION : float = 0.35
+@export var HURT_DURATION : float = 0.25
 ## Tempo invulnerável logo depois do stagger, para não encadear golpes sem chance de reagir
 @export var HURT_IFRAME_DURATION : float = 0.3
 ## Fração do empurrão que o player ignora (0 = nenhuma, 1 = imune; limitada entre 0 e 1)
