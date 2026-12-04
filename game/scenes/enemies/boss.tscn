@@ -28,7 +28,7 @@
 [ext_resource type="PackedScene" path="res://game/scenes/ui/health_bar_frame.tscn" id="27_hbarframe"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_83sn4"]
-size = Vector2(180, 330)
+size = Vector2(158, 265)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mhit1"]
 size = Vector2(200, 260)
@@ -3007,6 +3007,9 @@ animations = [{
 "speed": 7.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mfnai"]
+size = Vector2(136, 27)
+
 [sub_resource type="Resource" id="Resource_pfar1"]
 script = ExtResource("7_xgrd1")
 expression = "player_far"
@@ -3049,6 +3052,7 @@ STINGER_SPEED = 700.0
 STINGER_HIT = 0.5
 STINGER_DAMAGE = 32
 SWORD_THROW_DAMAGE = 20
+PHASE_2_SPEED_MULT = 1.2
 AREA_ATTACK_DAMAGE = 28
 SWORD_SPAWN_TELEGRAPHY = 1.5
 SWORD_SPAWN_HIT = 2.5
@@ -3059,7 +3063,7 @@ MAX_FREEZE_BUILDUP = 40.0
 MAX_ELETRIC_BUILDUP = 30.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1036619247]
-position = Vector2(7, -6)
+position = Vector2(-9, 26.5)
 shape = SubResource("RectangleShape2D_83sn4")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2027975258]
@@ -3090,6 +3094,15 @@ debug_color = Color(0.9, 0.1, 0.1, 0.42)
 position = Vector2(-128, 119)
 
 [node name="ThrownSword" parent="." unique_id=1679670851 instance=ExtResource("10_tswrd")]
+
+[node name="naoficaemcimadacabeca" type="Area2D" parent="." unique_id=587153823]
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="naoficaemcimadacabeca" unique_id=1078512946]
+position = Vector2(-12, -96.5)
+shape = SubResource("RectangleShape2D_mfnai")
+debug_color = Color(0.66459167, 0.5112654, 0.095417954, 0.41960785)
 
 [node name="AreaWave" parent="." unique_id=1736205981 instance=ExtResource("11_arwav")]
 
@@ -3831,6 +3844,7 @@ offset_bottom = 3.0
 
 [connection signal="area_entered" from="MeleeHitbox" to="." method="_on_melee_hitbox_area_entered"]
 [connection signal="area_entered" from="MeleeHitbox" to="MeleeHitbox" method="_on_area_entered"]
+[connection signal="area_entered" from="naoficaemcimadacabeca" to="." method="_on_naoficaemcimadacabeca_area_entered"]
 [connection signal="state_entered" from="StateChart/Root/Machine/Idle" to="." method="_on_state_entered" binds= [&"Idle"]]
 [connection signal="state_entered" from="StateChart/Root/Machine/Walk" to="." method="_on_state_entered" binds= [&"Walk"]]
 [connection signal="state_physics_processing" from="StateChart/Root/Machine/Walk" to="." method="_on_walk_state_physics_processing"]
@@ -3983,7 +3997,6 @@ offset_bottom = 3.0
 [connection signal="state_entered" from="StateChart/Root/Machine/Stunned/GetUp" to="StateChart/Root/Machine/Stunned/GetUp" method="_on_state_entered"]
 [connection signal="state_exited" from="StateChart/Root/Machine/Stunned/GetUp" to="StateChart/Root/Machine/Stunned/GetUp" method="_on_state_exited"]
 [connection signal="state_entered" from="StateChart/Root/Machine/Death" to="." method="_on_death_state_entered"]
-[connection signal="state_processing" from="StateChart/Root/Machine/Death" to="." method="_on_death_state_processing"]
 [connection signal="state_entered" from="StateChart/Root/Elements/Normal" to="." method="_on_normal_state_entered"]
 [connection signal="state_processing" from="StateChart/Root/Elements/Normal" to="." method="_on_normal_state_processing"]
 [connection signal="state_entered" from="StateChart/Root/Elements/Fire" to="." method="_on_fire_state_entered"]

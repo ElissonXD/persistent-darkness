@@ -8,6 +8,7 @@ extends Control
 @onready var speed_label: Label = $PanelContainer/MarginContainer/VBoxContainer/SpeedLabel
 
 
+
 func _ready() -> void:
 	if not player:
 		player = get_tree().get_first_node_in_group("player")
@@ -22,6 +23,8 @@ func _ready() -> void:
 				stats.stamina_changed.connect(_on_stamina_changed)
 			if not stats.stat_changed.is_connected(_on_stat_changed):
 				stats.stat_changed.connect(_on_stat_changed)
+			if not player.heal_flasks_changed.is_connected(_on_heal_flasks_changed):
+				player.heal_flasks_changed.connect(_on_heal_flasks_changed)
 
 			update_all_labels()
 			return
@@ -42,6 +45,7 @@ func update_all_labels() -> void:
 	stamina_label.text = "Estamina: %d / %d" % [roundi(stats.stamina), roundi(stats.get_stat(&"MAX_STAMINA"))]
 	strength_label.text = "Força: %d" % roundi(stats.get_stat(&"STRENGTH"))
 	speed_label.text = "Velocidade: %d" % roundi(stats.get_stat(&"MOVE_SPEED"))
+	frasco_label.text = "Curas: %d / %d" % [player.heal_flasks, player.MAX_HEAL_FLASKS]
 
 
 func _on_health_changed(current: float, maximum: float) -> void:
@@ -50,3 +54,7 @@ func _on_health_changed(current: float, maximum: float) -> void:
 
 func _on_stamina_changed(current: float, maximum: float) -> void:
 	stamina_label.text = "Estamina: %d / %d" % [roundi(current), roundi(maximum)]
+
+
+func _on_heal_flasks_changed(current: int, maximum: int) -> void:
+	frasco_label.text = "Curas: %d / %d" % [current, maximum]

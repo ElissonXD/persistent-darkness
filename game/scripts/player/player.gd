@@ -1,6 +1,7 @@
 extends CharacterBody2D
 
 signal died
+signal heal_flasks_changed(current: int, maximum: int)
 
 # DURAÇÕES: ficam no delay_in_seconds das transições da cena (ex.: "roll_iframe_duration"). O valor
 # da expressão é definido aqui com state_chart.set_expression_property(). Defina-o no state_entered
@@ -27,7 +28,7 @@ signal died
 
 # TODO: valores dos golpes provisórios, o grupo ainda não definiu
 @export_category('Heal')
-@export var MAX_HEAL_FLASKS : int = 6
+@export var MAX_HEAL_FLASKS : int = 14
 
 @export_category('Swing 1')
 @export var SWING_1_WINDUP : float = 0.15
@@ -69,6 +70,7 @@ var heal_flasks : int = 0
 func _ready() -> void:
 	STATS.reset()
 	heal_flasks = MAX_HEAL_FLASKS
+	heal_flasks_changed.emit(heal_flasks, MAX_HEAL_FLASKS)
 	configure_swing(swing_1, "swing1", SWING_1_WINDUP, SWING_1_HIT, SWING_1_RECOVERY)
 	configure_swing(swing_2, "swing2", SWING_2_WINDUP, SWING_2_HIT, SWING_2_RECOVERY)
 	configure_swing(swing_3, "swing3", SWING_3_WINDUP, SWING_3_HIT, SWING_3_RECOVERY)
@@ -208,6 +210,7 @@ func has_heal_item() -> bool:
 # Chamado ao começar a beber
 func use_heal_item() -> void:
 	heal_flasks -= 1
+	heal_flasks_changed.emit(heal_flasks, MAX_HEAL_FLASKS)
 
 func stat(stat_name: StringName) -> float:
 	return STATS.get_stat(stat_name)

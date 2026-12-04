@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://dtsjd12o23aht" path="res://game/scenes/ui/hud.tscn" id="5_fv2ru"]
 [ext_resource type="PackedScene" uid="uid://dxqgme1q33dhc" path="res://game/scenes/levels/main_arena.tscn" id="7_arena"]
 [ext_resource type="PackedScene" uid="uid://bnuxes5anq6i7" path="res://game/scenes/projectiles/swords_area.tscn" id="7_fxjlo"]
+[ext_resource type="AudioStream" uid="uid://dwvfqos4wdqeh" path="res://assets/sound/Music/vordt-of-the-boreal-valley-128-ytshorts.savetube.me.mp3" id="8_obyst"]
 
 [sub_resource type="Resource" id="Resource_y6h0r"]
 script = ExtResource("4_obyst")
@@ -20,6 +21,8 @@ script = ExtResource("4_obyst")
 [node name="SoulCinder" parent="World2D" unique_id=1100173584 instance=ExtResource("2_rhup1")]
 position = Vector2(864, 524.7)
 scale = Vector2(0.7, 0.7)
+STINGER_SPEED = 400.0
+FREEZE_DAMAGE_DEBUFF = 1.1
 
 [node name="Player" parent="World2D" unique_id=116187027 instance=ExtResource("4_y6h0r")]
 position = Vector2(288, 596)
@@ -34,6 +37,11 @@ player_path = NodePath("..")
 boss_path = NodePath("../../SoulCinder")
 boundary_node_path = NodePath("../../../MainArena/CameraBoundary")
 background_node_path = NodePath("../../../MainArena/Sky/Sky1/sky1")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="World2D/Player" unique_id=394833779]
+stream = ExtResource("8_obyst")
+volume_db = 0.3
+autoplay = true
 
 [node name="UI" parent="." unique_id=2020152070 instance=ExtResource("5_fv2ru")]
 
