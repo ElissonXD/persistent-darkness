@@ -317,7 +317,7 @@ func on_stinger_hit_enter() -> void:
 
 #------UPPERCUT-------
 func on_uppercut_hit_enter() -> void:
-	uppercut_direction = sign(player_distance())
+	uppercut_direction = int(melee_hitbox.facing)
 	velocity.x = 0
 	return
 # Ida: a espada sai da mão e vai em linha reta até o fim do alcance, para o lado em que o boss
