@@ -3,6 +3,7 @@ extends CanvasLayer
 @export var player_stats: PlayerStats
 @export var card_pool: CardPool
 @export_file("*.tscn") var main_menu_path: String = "res://game/scenes/ui/main_menu.tscn"
+@onready var audio_stream_player_2d: AudioStreamPlayer2D = $AudioStreamPlayer2D
 
 const CARD_CHOICE_SCENE := preload("res://game/scenes/ui/card_choice_screen.tscn")
 
@@ -19,8 +20,8 @@ func _ready() -> void:
 	var player := get_tree().get_first_node_in_group("player")
 	if player and "STATS" in player and player.STATS:
 		player_stats = player.STATS
-		if not player_stats.died.is_connected(show_death_screen):
-			player_stats.died.connect(show_death_screen)
+		if player.has_signal("died") and not player.died.is_connected(show_death_screen):
+			player.died.connect(show_death_screen)
 
 
 func show_death_screen() -> void:
@@ -29,6 +30,7 @@ func show_death_screen() -> void:
 
 	visible = true
 	get_tree().paused = true
+	audio_stream_player_2d.play();
 
 	if player_stats:
 		player_stats.add_death()

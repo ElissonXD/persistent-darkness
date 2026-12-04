@@ -556,7 +556,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"death",
-"speed": 1.0
+"speed": 5.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -647,7 +647,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_idle_5")
 }],
-"loop": 0,
+"loop": 1,
 "name": &"idle",
 "speed": 5.0
 }, {
@@ -708,7 +708,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_run_7")
 }],
-"loop": 0,
+"loop": 1,
 "name": &"run",
 "speed": 5.0
 }, {
