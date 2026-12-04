@@ -490,7 +490,7 @@ func _on_normal_state_processing(_delta: float) -> void:
 		if Input.is_key_pressed(KEY_F):
 			FIRE_BUILDUP = MAX_FIRE_BUILDUP
 			state_chart.send_event("go_to_fire")
-		elif Input.is_key_pressed(KEY_E):
+		elif Input.is_key_pressed(KEY_U):
 			state_chart.send_event("go_to_eletric")
 			ELETRIC_BUILDUP = MAX_ELETRIC_BUILDUP
 		elif Input.is_key_pressed(KEY_Z):
@@ -579,6 +579,21 @@ func take_damage(amount: int, stagger: float, element: String, buildup: float) -
 	if health <=0:
 		state_chart.send_event(&"go_death")	
 	take_stagger(stagger)
+
+# Dispara o efeito quando o buildup chega ao máximo (só se o boss não estiver sob outro efeito).
+# O buildup vira o cronômetro do efeito, igual às teclas de debug em _on_normal_state_processing
+func check_effect_triggers() -> void:
+	if effects.values().has(true):
+		return
+	if FIRE_BUILDUP >= MAX_FIRE_BUILDUP:
+		FIRE_BUILDUP = MAX_FIRE_BUILDUP
+		state_chart.send_event('go_to_fire')
+	elif FREEZE_BUILDUP >= MAX_FREEZE_BUILDUP:
+		FREEZE_BUILDUP = MAX_FREEZE_BUILDUP
+		state_chart.send_event('go_to_freeze')
+	elif ELETRIC_BUILDUP >= MAX_ELETRIC_BUILDUP:
+		ELETRIC_BUILDUP = MAX_ELETRIC_BUILDUP
+		state_chart.send_event('go_to_eletric')
 
 # Desconta o stagger da postura. Ao zerar, quebra a postura (Machine -> Stunned).
 # Caído (Stunned ativo) a postura não cai, senão o golpe seguinte reiniciaria o Stunned.

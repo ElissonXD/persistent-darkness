@@ -48,6 +48,9 @@ layout_mode = 2
 [node name="SpeedLabel" type="Label" parent="UI/Status/VBoxContainer" unique_id=509227067]
 layout_mode = 2
 
+[node name="FrascoLabel" type="Label" parent="UI/Status/VBoxContainer" unique_id=1126828063]
+layout_mode = 2
+
 [node name="DeathUpgradeMenu" parent="UI" unique_id=172480228 instance=ExtResource("3_xbo3i")]
 visible = false
 main_menu_path = null

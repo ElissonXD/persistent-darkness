@@ -21,6 +21,8 @@ script = ExtResource("4_obyst")
 [node name="SoulCinder" parent="World2D" unique_id=1100173584 instance=ExtResource("2_rhup1")]
 position = Vector2(864, 524.7)
 scale = Vector2(0.7, 0.7)
+HEALTH = 1250.0
+PHASE_2_SPEED_MULT = 2.0
 
 [node name="Player" parent="World2D" unique_id=116187027 instance=ExtResource("4_y6h0r")]
 position = Vector2(288, 596)
