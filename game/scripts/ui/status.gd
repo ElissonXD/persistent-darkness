@@ -6,7 +6,7 @@ extends Control
 @onready var stamina_label: Label = $PanelContainer/MarginContainer/VBoxContainer/StaminaLabel
 @onready var strength_label: Label = $PanelContainer/MarginContainer/VBoxContainer/StrengthLabel
 @onready var speed_label: Label = $PanelContainer/MarginContainer/VBoxContainer/SpeedLabel
-
+@onready var frasco_label: Label = $PanelContainer/MarginContainer/VBoxContainer/FrascoLabel
 
 
 func _ready() -> void:
