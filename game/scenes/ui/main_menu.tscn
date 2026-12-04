@@ -10,6 +10,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_2axjx")
+first_level_path = "res://game/scenes/cutscene/cutscene.tscn"
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1339837262]
 layout_mode = 0
