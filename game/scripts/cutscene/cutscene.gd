@@ -2,7 +2,7 @@ extends Control
 
 # Cutscene antes da luta contra o boss.
 # O vídeo toca sozinho (Autoplay no Inspetor). Ao terminar, ou ao apertar "skip_cutscene",
-# troca para a cena da luta. O sinal finished do VideoStreamPlayer é ligado no cutscene.tscn.
+# troca para o menu principal. O sinal finished do VideoStreamPlayer é ligado no cutscene.tscn.
 
 @export_category('Cutscene')
 # Cena carregada depois do vídeo (definida no Inspetor do cutscene.tscn).

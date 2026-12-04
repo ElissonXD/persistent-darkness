@@ -1,8 +1,24 @@
 [gd_scene format=3 uid="uid://ih4n5ckbixt6"]
 
 [ext_resource type="Script" uid="uid://cqyacmla4as7r" path="res://game/scripts/ui/card_view.gd" id="1_k4tci"]
+[ext_resource type="Texture2D" uid="uid://dtloai7bi54t2" path="res://assets/sprites/images/card.png" id="1_womij"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_uc1ub"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+texture = ExtResource("1_womij")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+region_rect = Rect2(0, 0, 96, 96)
 
 [node name="CardView" type="PanelContainer" unique_id=1285614932]
+theme_override_styles/panel = SubResource("StyleBoxTexture_uc1ub")
 script = ExtResource("1_k4tci")
 
 [node name="Margin" type="MarginContainer" parent="." unique_id=1020307747]

@@ -11,7 +11,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.15686275, 0.09019608, 0.019607844, 0.34901962)
+color = Color(0, 0.015686275, 0, 0.42745098)
 
 [node name="Control" type="Control" parent="." unique_id=1023980083]
 layout_mode = 3
@@ -48,8 +48,8 @@ layout_mode = 2
 
 [node name="ResumeButton" type="Button" parent="Control/MarginContainer/VBoxContainer" unique_id=1483389497]
 layout_mode = 2
-text = "Resume"
+text = "Continuar"
 
 [node name="QuitButton" type="Button" parent="Control/MarginContainer/VBoxContainer" unique_id=1942573283]
 layout_mode = 2
-text = "Quit"
+text = "Desistir"
