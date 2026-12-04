@@ -20,7 +20,7 @@ func _ready() -> void:
 	var player := get_tree().get_first_node_in_group("player")
 	if player and "STATS" in player and player.STATS:
 		player_stats = player.STATS
-		if player.has_signal("died") and not player.died.is_connected(show_death_screen):
+	if player.has_signal("died") and not player.died.is_connected(show_death_screen):
 			player.died.connect(show_death_screen)
 
 
