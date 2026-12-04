@@ -2,10 +2,10 @@ extends Control
 
 @export var player: CharacterBody2D
 
-@onready var health_label: Label = $VBoxContainer/HealthLabel
-@onready var stamina_label: Label = $VBoxContainer/StaminaLabel
-@onready var strength_label: Label = $VBoxContainer/StrengthLabel
-@onready var speed_label: Label = $VBoxContainer/SpeedLabel
+@onready var health_label: Label = $PanelContainer/MarginContainer/VBoxContainer/HealthLabel
+@onready var stamina_label: Label = $PanelContainer/MarginContainer/VBoxContainer/StaminaLabel
+@onready var strength_label: Label = $PanelContainer/MarginContainer/VBoxContainer/StrengthLabel
+@onready var speed_label: Label = $PanelContainer/MarginContainer/VBoxContainer/SpeedLabel
 
 
 func _ready() -> void:
