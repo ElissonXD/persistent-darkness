@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="Resource_eskep"]
 script = ExtResource("1_hhdvs")
 STAT = &"BURN_BUILDUP"
-FLAT = 25.0
+FLAT = 10.0
 metadata/_custom_type_script = "uid://dq1yuyutgqaks"
 
 [sub_resource type="Resource" id="Resource_cgt28"]
