@@ -3,7 +3,6 @@
 [ext_resource type="PackedScene" uid="uid://cygdf4lk0xlf1" path="res://game/scenes/ui/pause_menu.tscn" id="1_lkrw8"]
 [ext_resource type="Script" uid="uid://jo5qtsubn2ie" path="res://game/scripts/ui/status.gd" id="2_wfxka"]
 [ext_resource type="Script" uid="uid://c315hmix62ap5" path="res://game/scripts/player/health_bar.gd" id="2_xbo3i"]
-[ext_resource type="Resource" uid="uid://b36llc78qja8j" path="res://game/scripts/autoloads/player_stats.tres" id="3_i7wqs"]
 [ext_resource type="PackedScene" uid="uid://duxqdinv8ki6l" path="res://game/scenes/ui/death_upgrade_menu.tscn" id="3_xbo3i"]
 
 [node name="Hud" type="Node2D" unique_id=2020152070]
@@ -21,7 +20,6 @@ offset_top = 20.0
 offset_right = 320.0
 offset_bottom = 180.0
 script = ExtResource("2_wfxka")
-player_stats = ExtResource("3_i7wqs")
 
 [node name="HealthBar" type="ProgressBar" parent="UI/Status" unique_id=1268628906]
 layout_mode = 0
@@ -51,3 +49,5 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="DeathUpgradeMenu" parent="UI" unique_id=172480228 instance=ExtResource("3_xbo3i")]
+visible = false
+main_menu_path = null

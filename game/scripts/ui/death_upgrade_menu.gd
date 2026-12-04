@@ -15,6 +15,13 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	hide()
 
+	await get_tree().process_frame
+	var player := get_tree().get_first_node_in_group("player")
+	if player and "STATS" in player and player.STATS:
+		player_stats = player.STATS
+		if not player_stats.died.is_connected(show_death_screen):
+			player_stats.died.connect(show_death_screen)
+
 
 func show_death_screen() -> void:
 	if visible:
@@ -46,8 +53,6 @@ func _open_card_choice() -> void:
 
 func _on_card_choice_finished() -> void:
 	_clear_card_screen()
-	if player_stats:
-		player_stats.reset()
 
 	get_tree().paused = false
 	get_tree().reload_current_scene()
