@@ -15,7 +15,7 @@ func _run() -> void:
 
 	print("Por raridade (0=comum, 1=rara, 2=lendária): ", by_rarity)
 	print("=== %d problema(s) ===" % errors)
-	#stress_test(cards)
+	stress_test(cards)
 	#power_table(cards)
 	#for n in [5, 15, 25]:
 		#simulate_runs(cards, n)
