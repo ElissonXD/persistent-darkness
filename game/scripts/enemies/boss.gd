@@ -573,6 +573,7 @@ func take_damage(amount: int, stagger: float, element: String, buildup: float) -
 			FIRE_BUILDUP += buildup
 		'eletric':
 			ELETRIC_BUILDUP += buildup
+	check_effect_triggers()
 	health = maxf(health - amount, 0.0)
 	if health <= HEALTH * PHASE_2_HEALTH_RATIO:
 		enter_phase_2()
