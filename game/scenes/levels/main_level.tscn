@@ -16,9 +16,8 @@
 position = Vector2(864, 524.7)
 scale = Vector2(0.7, 0.7)
 
-[node name="Player" parent="World2D" unique_id=116187027 node_paths=PackedStringArray("death_screen") instance=ExtResource("4_y6h0r")]
+[node name="Player" parent="World2D" unique_id=116187027 instance=ExtResource("4_y6h0r")]
 position = Vector2(288, 596)
-death_screen = NodePath("../../UI/UI/DeathUpgradeMenu")
 
 [node name="Camera2D" type="Camera2D" parent="World2D/Player" unique_id=2040716281]
 position = Vector2(-288, -596)

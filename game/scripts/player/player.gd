@@ -25,6 +25,9 @@ extends CharacterBody2D
 @export var STATS : PlayerStats
 
 # TODO: valores dos golpes provisórios, o grupo ainda não definiu
+@export_category('Heal')
+@export var MAX_HEAL_FLASKS : int = 6
+
 @export_category('Swing 1')
 @export var SWING_1_WINDUP : float = 0.15
 @export var SWING_1_HIT : float = 0.12
@@ -60,9 +63,11 @@ var invulnerable : bool = false
 # empurrão do golpe recebido (aplicado ao entrar no Hurt) e o atrito que o faz parar durante o stagger
 var hurt_knockback : Vector2 = Vector2.ZERO
 var hurt_friction : float = 0.0
+var heal_flasks : int = 0
 
 func _ready() -> void:
 	STATS.reset()
+	heal_flasks = MAX_HEAL_FLASKS
 	configure_swing(swing_1, "swing1", SWING_1_WINDUP, SWING_1_HIT, SWING_1_RECOVERY)
 	configure_swing(swing_2, "swing2", SWING_2_WINDUP, SWING_2_HIT, SWING_2_RECOVERY)
 	configure_swing(swing_3, "swing3", SWING_3_WINDUP, SWING_3_HIT, SWING_3_RECOVERY)
@@ -194,13 +199,13 @@ func take_damage(amount: int, knockback: Vector2) -> void:
 	state_chart.send_event(&"hurt")
 
 
-# TODO: a cura é infinita por enquanto; trocar pela consulta ao item no inventário
+# Frascos de cura: total limitado (MAX_HEAL_FLASKS), sem reposição por enquanto
 func has_heal_item() -> bool:
-	return true
+	return heal_flasks > 0
 
-# TODO: aqui vai o consumo do item no inventário (chamado ao começar a beber)
+# Chamado ao começar a beber
 func use_heal_item() -> void:
-	pass
+	heal_flasks -= 1
 
 func stat(stat_name: StringName) -> float:
 	return STATS.get_stat(stat_name)
