@@ -3,23 +3,15 @@
 [ext_resource type="Script" uid="uid://i18w08lkbnrr" path="res://game/scripts/ui/pause_menu.gd" id="1_t4l40"]
 
 [node name="PauseMenu" type="CanvasLayer" unique_id=1123546098]
-follow_viewport_enabled = false
 script = ExtResource("1_t4l40")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1265147405]
-layout_mode = 3
 anchors_preset = 15
-anchor_left = 0.0
-anchor_top = 0.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 0.0
-offset_top = 0.0
-offset_right = 0.0
-offset_bottom = 0.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.15686275, 0.09019608, 0.019607844, 0.34901962)
+color = Color(0, 0.015686275, 0, 0.42745098)
 
 [node name="Control" type="Control" parent="." unique_id=1023980083]
 layout_mode = 3
@@ -56,8 +48,8 @@ layout_mode = 2
 
 [node name="ResumeButton" type="Button" parent="Control/MarginContainer/VBoxContainer" unique_id=1483389497]
 layout_mode = 2
-text = "Resume"
+text = "Continuar"
 
 [node name="QuitButton" type="Button" parent="Control/MarginContainer/VBoxContainer" unique_id=1942573283]
 layout_mode = 2
-text = "Quit"
+text = "Desistir"

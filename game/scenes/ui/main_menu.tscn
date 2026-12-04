@@ -11,7 +11,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_2axjx")
-first_level_path = "res://game/scenes/cutscene/cutscene.tscn"
+first_level_path = "res://game/scenes/levels/main_level.tscn"
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1236126878]
 layout_mode = 0

@@ -64,7 +64,8 @@ alignment = 1
 
 [node name="TitleLabel" type="Label" parent="Margin/Columns/Main" unique_id=1836015238]
 layout_mode = 2
-text = "Você caiu. Escolha uma carta"
+text = "Você caiu, escolha uma carta:"
+horizontal_alignment = 1
 
 [node name="OffersRow" type="HBoxContainer" parent="Margin/Columns/Main" unique_id=792042662]
 layout_mode = 2
@@ -82,6 +83,8 @@ layout_mode = 2
 
 [node name="SkipButton" type="Button" parent="Margin/Columns/Main" unique_id=568724696]
 layout_mode = 2
+size_flags_horizontal = 4
+size_flags_stretch_ratio = 0.69
 text = "Pular"
 
 [node name="MarginContainer" type="MarginContainer" parent="Margin/Columns/Main" unique_id=2026160634]
@@ -100,4 +103,5 @@ vertical_alignment = 1
 
 [node name="MenuButton" type="Button" parent="Margin/Columns/Main/MarginContainer/VBoxContainer" unique_id=1076214499]
 layout_mode = 2
+size_flags_horizontal = 4
 text = "Desistir"
