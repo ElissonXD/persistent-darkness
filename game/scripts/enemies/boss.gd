@@ -133,6 +133,7 @@ var sword_throw_origin : Vector2
 ## Fração da vida máxima (HEALTH) em que o boss entra na fase 2 (0.5 = 50%)
 @export_range(0.0, 1.0, 0.05) var PHASE_2_HEALTH_RATIO : float = 0.5
 # vida atual (começa em HEALTH)
+@export var PHASE_2_SPEED_MULT : float = 2.0
 var health : float
 # vira true uma vez e não volta (enter_phase_2)
 var phase_2 : bool = false
@@ -395,6 +396,9 @@ func _on_death_state_entered() -> void:
 	animation_player.play("death")
 	melee_hitbox.monitorable = false
 	melee_hitbox.monitoring = false
+	await animation_player.animation_finished
+	boss_death.emit()
+	queue_free()
 	return
 
 
@@ -425,7 +429,8 @@ func _on_walk_state_physics_processing(_delta: float) -> void:
 		velocity.x = 0
 		return
 	
-	velocity.x = signf(distance_x) * WALK_SPEED * get_speed_mult()
+	var walk_mult := ELETRIC_SPEED_DEBUFF if effects['eletric'] else 1.0
+	velocity.x = signf(distance_x) * WALK_SPEED * walk_mult
 
 func on_stinger_hit_physics_processing(_delta:float) -> void:
 	var speed := STINGER_SPEED * get_speed_mult()
@@ -495,12 +500,6 @@ func _on_normal_state_processing(_delta: float) -> void:
 			state_chart.send_event(&"posture_broken")
 		elif Input.is_key_pressed(KEY_H):
 			state_chart.send_event(&"go_death")
-
-func _on_death_state_processing(_delta : float) -> void:
-	if not animated_sprite_2d.is_playing():
-		boss_death.emit()
-		queue_free()
-		return
 
 # ---------------ESTADOS DE SAÍDA----------------
 
@@ -596,6 +595,7 @@ func enter_phase_2() -> void:
 		return
 	phase_2 = true
 	state_chart.set_expression_property(&"phase_2", true)
+	apply_eletric_slow()
 
 # Listas de golpes do estado de ataque: [longos, médios, curtos], nessa ordem
 func get_attack_state(state_number : String) -> Array:
@@ -647,7 +647,10 @@ func instatiate_power_wave(isStronger:bool):
 	return
 
 func get_speed_mult() -> float:
-	return ELETRIC_SPEED_DEBUFF if effects['eletric'] else 1.0
+	var mult := PHASE_2_SPEED_MULT if phase_2 else 1.0
+	if effects['eletric']:
+		mult *= ELETRIC_SPEED_DEBUFF
+	return mult
 
 func update_combo_timings(mult: float) -> void:
 	var combos = [
@@ -692,3 +695,11 @@ func change_shader_color(color: Color, mix_weight : float = 0.3) -> void:
 
 func _on_melee_hitbox_area_entered(area: Area2D) -> void:
 	stinger_stop = true
+
+# kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+
+func _on_naoficaemcimadacabeca_area_entered(area: Area2D) -> void:
+	var target = area.owner
+	var direction = -1 if target.sprite.flip_h else 1
+	var knockback = Vector2(900, -350)
+	target.take_damage(5, Vector2(absf(knockback.x) * direction, knockback.y))
