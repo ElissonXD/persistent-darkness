@@ -28,6 +28,11 @@ enabled=PackedStringArray("res://addons/godot_state_charts/plugin.cfg")
 
 boss=""
 
+[gui]
+
+theme/custom="uid://dtk16smugew62"
+theme/custom_font="uid://clhxlbau41a8f"
+
 [input]
 
 move_left={

@@ -132,6 +132,10 @@ var sword_throw_origin : Vector2
 @export_category('Fase 2')
 ## Fração da vida máxima (HEALTH) em que o boss entra na fase 2 (0.5 = 50%)
 @export_range(0.0, 1.0, 0.05) var PHASE_2_HEALTH_RATIO : float = 0.5
+
+@export_category('Barra de Vida')
+@export var HEALTH_BAR_TWEEN_DURATION : float = 0.25
+
 # vida atual (começa em HEALTH)
 var health : float
 # vira true uma vez e não volta (enter_phase_2)
@@ -208,6 +212,7 @@ var fire_timer = 0.5
 @onready var marker_2d: Marker2D = $Marker2D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var stunned: CompoundState = $StateChart/Root/Machine/Stunned
+@onready var health_bar: ProgressBar = $HealthBar
 
 # sinais
 
@@ -215,6 +220,7 @@ signal set_fire(fire: bool, reduction : float)
 signal boss_death
 
 var player : Node2D = null
+var health_bar_tween: Tween
 # postura atual (começa e recarrega em POSTURE)
 var posture : float
 
@@ -242,6 +248,8 @@ func _ready() -> void:
 
 	# fase 2 e ataque em área
 	health = HEALTH
+	health_bar.max_value = HEALTH
+	health_bar.value = health
 	posture = POSTURE
 	state_chart.set_expression_property(&"phase_2", false)
 	state_chart.set_expression_property(&"area_attack_ready", false)
@@ -391,6 +399,7 @@ func _on_normal_state_entered() -> void:
 func _on_death_state_entered() -> void:
 	state_chart.send_event('go_to_normal')
 	velocity = Vector2.ZERO
+	health_bar.hide()
 	animation_player.play('RESET')
 	animation_player.play("death")
 	melee_hitbox.monitorable = false
@@ -462,7 +471,10 @@ func _on_fire_state_processing(delta: float) -> void:
 	fire_timer += delta
 	if fire_timer >= 0.5:
 		fire_timer = 0.0
-		health -= FIRE_DAMAGE
+		health = maxf(health - FIRE_DAMAGE, 0.0)
+		_update_health_bar()
+		if health <= 0.0:
+			state_chart.send_event(&"go_death")
 	FIRE_BUILDUP -= delta
 	if FIRE_BUILDUP <= 0:
 		state_chart.send_event('go_to_normal')
@@ -577,9 +589,17 @@ func take_damage(amount: int, stagger: float, element: String, buildup: float) -
 	health = maxf(health - amount, 0.0)
 	if health <= HEALTH * PHASE_2_HEALTH_RATIO:
 		enter_phase_2()
-	if health <=0:
+	_update_health_bar()
+	if health <= 0.0:
 		state_chart.send_event(&"go_death")	
 	take_stagger(stagger)
+
+func _update_health_bar() -> void:
+	health_bar.max_value = HEALTH
+	if health_bar_tween and health_bar_tween.is_running():
+		health_bar_tween.kill()
+	health_bar_tween = create_tween()
+	health_bar_tween.tween_property(health_bar, "value", health, HEALTH_BAR_TWEEN_DURATION)
 
 # Desconta o stagger da postura. Ao zerar, quebra a postura (Machine -> Stunned).
 # Caído (Stunned ativo) a postura não cai, senão o golpe seguinte reiniciaria o Stunned.
