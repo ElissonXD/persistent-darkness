@@ -25,6 +25,7 @@
 [ext_resource type="Texture2D" uid="uid://ce8blxf8v5470" path="res://assets/sprites/enemies/boss_walk_sheet.png" id="14_walk"]
 [ext_resource type="Texture2D" uid="uid://cxeiigoyu6qng" path="res://assets/sprites/enemies/boss_states_sheet.png" id="15_states"]
 [ext_resource type="Script" uid="uid://c1vp0ojjvaby1" path="res://addons/godot_state_charts/parallel_state.gd" id="17_fwxea"]
+[ext_resource type="PackedScene" path="res://game/scenes/ui/health_bar_frame.tscn" id="27_hbarframe"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_83sn4"]
 size = Vector2(158, 265)
@@ -3017,6 +3018,12 @@ expression = "player_far"
 script = ExtResource("7_xgrd1")
 expression = "area_attack_ready"
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_boss_health_background"]
+bg_color = Color(0.055, 0.008, 0.02, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_boss_health_fill"]
+bg_color = Color(0.68, 0.035, 0.1, 1)
+
 [node name="SoulCinder" type="CharacterBody2D" unique_id=1100173584 groups=["boss"]]
 collision_layer = 4
 floor_snap_length = 4.0
@@ -3813,6 +3820,28 @@ to = NodePath("../../Normal")
 event = &"go_to_normal"
 delay_in_seconds = "0.0"
 
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=501479517]
+offset_left = -118.0
+offset_top = -217.0
+offset_right = 121.0
+offset_bottom = -206.0
+texture_filter = 1
+theme_override_styles/background = SubResource("StyleBoxFlat_boss_health_background")
+theme_override_styles/fill = SubResource("StyleBoxFlat_boss_health_fill")
+show_percentage = false
+
+[node name="HealthBarFrame" parent="HealthBar" instance=ExtResource("27_hbarframe")]
+layout_mode = 0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = -5.0
+offset_top = -3.0
+offset_right = 5.0
+offset_bottom = 3.0
+
 [connection signal="area_entered" from="MeleeHitbox" to="." method="_on_melee_hitbox_area_entered"]
 [connection signal="area_entered" from="MeleeHitbox" to="MeleeHitbox" method="_on_area_entered"]
 [connection signal="area_entered" from="naoficaemcimadacabeca" to="." method="_on_naoficaemcimadacabeca_area_entered"]
@@ -3923,8 +3952,8 @@ delay_in_seconds = "0.0"
 [connection signal="state_entered" from="StateChart/Root/Machine/Attack2/Stinger/Telegraphy" to="." method="_on_attack_phase_entered"]
 [connection signal="state_entered" from="StateChart/Root/Machine/Attack2/Stinger/Telegraphy" to="StateChart/Root/Machine/Attack2/Stinger/Telegraphy" method="_on_state_entered"]
 [connection signal="state_exited" from="StateChart/Root/Machine/Attack2/Stinger/Telegraphy" to="StateChart/Root/Machine/Attack2/Stinger/Telegraphy" method="_on_state_exited"]
-[connection signal="state_entered" from="StateChart/Root/Machine/Attack2/Stinger/Hit" to="." method="_on_attack_phase_entered"]
 [connection signal="state_entered" from="StateChart/Root/Machine/Attack2/Stinger/Hit" to="." method="on_stinger_hit_enter"]
+[connection signal="state_entered" from="StateChart/Root/Machine/Attack2/Stinger/Hit" to="." method="_on_attack_phase_entered"]
 [connection signal="state_entered" from="StateChart/Root/Machine/Attack2/Stinger/Hit" to="StateChart/Root/Machine/Attack2/Stinger/Hit" method="_on_state_entered"]
 [connection signal="state_exited" from="StateChart/Root/Machine/Attack2/Stinger/Hit" to="." method="on_stinger_hit_exit"]
 [connection signal="state_exited" from="StateChart/Root/Machine/Attack2/Stinger/Hit" to="StateChart/Root/Machine/Attack2/Stinger/Hit" method="_on_state_exited"]

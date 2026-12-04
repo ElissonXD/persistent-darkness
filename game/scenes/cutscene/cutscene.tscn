@@ -1,6 +1,6 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://melf5o3diwqm"]
 
-[ext_resource type="Script" path="res://game/scripts/cutscene/cutscene.gd" id="1_cutsc"]
+[ext_resource type="Script" uid="uid://061f3hkfsed7" path="res://game/scripts/cutscene/cutscene.gd" id="1_cutsc"]
 [ext_resource type="VideoStream" uid="uid://bsdkfnxtuvpbw" path="res://assets/video/cutscene.ogv" id="2_video"]
 
 [node name="Cutscene" type="Control" unique_id=1873402519]
@@ -11,7 +11,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_cutsc")
-NEXT_SCENE = "uid://dkxp33s2kksmi"
+NEXT_SCENE = "res://game/scenes/ui/main_menu.tscn"
 
 [node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="." unique_id=604118377]
 layout_mode = 1

@@ -1,0 +1,67 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" uid="uid://ow64p80adhy8" path="res://assets/sprites/images/health_bar.png" id="1_frame"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_left_cap"]
+atlas = ExtResource("1_frame")
+region = Rect2(0, 0, 13, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_track"]
+atlas = ExtResource("1_frame")
+region = Rect2(24, 0, 9, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_center_ornament"]
+atlas = ExtResource("1_frame")
+region = Rect2(43, 0, 9, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_right_cap"]
+atlas = ExtResource("1_frame")
+region = Rect2(82, 0, 13, 17)
+
+[node name="HealthBarFrame" type="HBoxContainer"]
+texture_filter = 1
+clip_contents = true
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="LeftCap" type="TextureRect" parent="."]
+custom_minimum_size = Vector2(13, 17)
+layout_mode = 2
+size_flags_horizontal = 0
+texture = SubResource("AtlasTexture_left_cap")
+stretch_mode = 2
+texture_filter = 1
+
+[node name="LeftTrack" type="TextureRect" parent="."]
+custom_minimum_size = Vector2(9, 17)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.0
+texture = SubResource("AtlasTexture_track")
+stretch_mode = 1
+texture_filter = 1
+
+[node name="CenterOrnament" type="TextureRect" parent="."]
+custom_minimum_size = Vector2(9, 17)
+layout_mode = 2
+size_flags_horizontal = 0
+texture = SubResource("AtlasTexture_center_ornament")
+stretch_mode = 2
+texture_filter = 1
+
+[node name="RightTrack" type="TextureRect" parent="."]
+custom_minimum_size = Vector2(9, 17)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.0
+texture = SubResource("AtlasTexture_track")
+stretch_mode = 1
+texture_filter = 1
+
+[node name="RightCap" type="TextureRect" parent="."]
+custom_minimum_size = Vector2(13, 17)
+layout_mode = 2
+size_flags_horizontal = 0
+texture = SubResource("AtlasTexture_right_cap")
+stretch_mode = 2
+texture_filter = 1
